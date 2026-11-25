@@ -1,0 +1,27 @@
+{
+  "scenario": {
+    "shipments": 200,
+    "deliveries": 800,
+    "seed": 419,
+    "intake_threads": 6,
+    "worker_threads": 3
+  },
+  "signed_intake": {
+    "accepted": 600,
+    "duplicate": 200
+  },
+  "first_attempts": 620,
+  "before_recovery": {
+    "pending": 0,
+    "processed": 590,
+    "dead": 10
+  },
+  "recovered_events": 10,
+  "final": {
+    "pending": 0,
+    "processed": 600,
+    "dead": 0
+  },
+  "expected_delivered_shipments": 200,
+  "projection_matches_rebuild": true
+}
