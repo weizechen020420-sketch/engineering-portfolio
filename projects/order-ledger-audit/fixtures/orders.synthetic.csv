@@ -1,0 +1,13 @@
+event_id,order_id,currency,event_type,amount_minor
+ord-1,O-100,USD,capture,10000
+ord-2,O-100,USD,refund,-2000
+ord-3,O-100,USD,refund,-1500
+ord-4,O-101,USD,capture,5000
+ord-5,O-101,USD,refund,-1000
+ord-6,O-102,HKD,capture,32000
+ord-7,O-103,EUR,capture,1000
+ord-8,O-105,JPY,capture,780
+ord-9,O-106,USD,capture,1000
+ord-10,O-106,USD,refund,-1100
+ord-11,O-107,USD,capture,900
+ord-12,O-108,EUR,capture,3000

@@ -1,0 +1,15 @@
+event_id,order_id,currency,event_type,amount_minor
+set-1,O-100,USD,capture,10000
+set-2,O-100,USD,refund,-3500
+set-2,O-100,USD,refund,-3500
+set-3,O-101,USD,capture,4500
+set-4,O-101,USD,refund,-500
+set-5,O-102,USD,capture,32000
+set-6,O-104,EUR,capture,1200
+set-7,O-105,JPY,capture,780
+set-7,O-105,JPY,capture,870
+set-8,O-106,USD,capture,1000
+set-9,O-106,USD,refund,-1100
+set-10,O-107,USD,refund,900
+set-11,O-107,USD,capture,900
+set-12,O-108,EUR,capture,3000

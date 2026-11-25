@@ -1,0 +1,4 @@
+event_id,order_id,currency,event_type,amount_minor,booked_at,available_at
+order-1,LATE,USD,capture,8500,2026-10-01T08:00:00+08:00,2026-10-01T00:01:00Z
+order-2,PAST-REFUND,HKD,refund,-2500,2026-10-02T00:00:00Z,2026-10-02T00:00:00Z
+order-3,NEXT,JPY,capture,9000,2026-11-01T00:00:00Z,2026-11-01T00:00:00Z

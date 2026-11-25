@@ -1,0 +1,67 @@
+{
+  "dataset": "seeded synthetic orders and settlements",
+  "seed": 2027,
+  "orders": 10000,
+  "cases_per_scenario": 500,
+  "early": {
+    "input_rows": 40000,
+    "decisions": {
+      "net_only": {
+        "true_positive": 2500,
+        "false_positive": 0,
+        "false_negative": 500,
+        "true_negative": 7000
+      },
+      "gross_and_lineage": {
+        "true_positive": 3000,
+        "false_positive": 0,
+        "false_negative": 0,
+        "true_negative": 7000
+      }
+    },
+    "expected_reason_found": {
+      "equal_net": 500,
+      "missing": 500,
+      "wrong_currency": 500,
+      "conflicting_id": 500,
+      "wrong_refund_sign": 500,
+      "late_arrival": 500
+    },
+    "input_issues": {
+      "conflicting_event_id": 1000,
+      "duplicate_row": 500,
+      "invalid_row": 500
+    }
+  },
+  "later": {
+    "input_rows": 40000,
+    "decisions": {
+      "net_only": {
+        "true_positive": 2000,
+        "false_positive": 0,
+        "false_negative": 500,
+        "true_negative": 7500
+      },
+      "gross_and_lineage": {
+        "true_positive": 2500,
+        "false_positive": 0,
+        "false_negative": 0,
+        "true_negative": 7500
+      }
+    },
+    "expected_reason_found": {
+      "equal_net": 500,
+      "missing": 500,
+      "wrong_currency": 500,
+      "conflicting_id": 500,
+      "wrong_refund_sign": 500,
+      "late_arrival": 0
+    },
+    "input_issues": {
+      "conflicting_event_id": 1000,
+      "duplicate_row": 500,
+      "invalid_row": 500
+    }
+  },
+  "early_snapshot_replayed": true
+}

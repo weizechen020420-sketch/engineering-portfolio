@@ -1,0 +1,271 @@
+{
+  "summary": {
+    "order_currency_pairs": 10,
+    "matched": 2,
+    "review": 8,
+    "input_issues": {
+      "conflicting_event_id": 2,
+      "duplicate_row": 1,
+      "invalid_row": 1
+    }
+  },
+  "records": [
+    {
+      "order_id": "O-100",
+      "currency": "USD",
+      "expected_captured": 10000,
+      "observed_captured": 10000,
+      "expected_refunded": 3500,
+      "observed_refunded": 3500,
+      "status": "matched",
+      "reasons": [],
+      "capture_delta_minor": 0,
+      "refund_delta_minor": 0,
+      "source_event_ids": {
+        "orders": [
+          "ord-1",
+          "ord-2",
+          "ord-3"
+        ],
+        "settlements": [
+          "set-1",
+          "set-2"
+        ]
+      }
+    },
+    {
+      "order_id": "O-101",
+      "currency": "USD",
+      "expected_captured": 5000,
+      "observed_captured": 4500,
+      "expected_refunded": 1000,
+      "observed_refunded": 500,
+      "status": "review",
+      "reasons": [
+        "capture_total_differs",
+        "refund_total_differs"
+      ],
+      "capture_delta_minor": -500,
+      "refund_delta_minor": -500,
+      "source_event_ids": {
+        "orders": [
+          "ord-4",
+          "ord-5"
+        ],
+        "settlements": [
+          "set-3",
+          "set-4"
+        ]
+      }
+    },
+    {
+      "order_id": "O-102",
+      "currency": "HKD",
+      "expected_captured": 32000,
+      "observed_captured": 0,
+      "expected_refunded": 0,
+      "observed_refunded": 0,
+      "status": "review",
+      "reasons": [
+        "currency_mismatch",
+        "missing_settlement",
+        "capture_total_differs"
+      ],
+      "capture_delta_minor": -32000,
+      "refund_delta_minor": 0,
+      "source_event_ids": {
+        "orders": [
+          "ord-6"
+        ],
+        "settlements": []
+      }
+    },
+    {
+      "order_id": "O-102",
+      "currency": "USD",
+      "expected_captured": 0,
+      "observed_captured": 32000,
+      "expected_refunded": 0,
+      "observed_refunded": 0,
+      "status": "review",
+      "reasons": [
+        "currency_mismatch",
+        "unexpected_settlement",
+        "capture_total_differs"
+      ],
+      "capture_delta_minor": 32000,
+      "refund_delta_minor": 0,
+      "source_event_ids": {
+        "orders": [],
+        "settlements": [
+          "set-5"
+        ]
+      }
+    },
+    {
+      "order_id": "O-103",
+      "currency": "EUR",
+      "expected_captured": 1000,
+      "observed_captured": 0,
+      "expected_refunded": 0,
+      "observed_refunded": 0,
+      "status": "review",
+      "reasons": [
+        "missing_settlement",
+        "capture_total_differs"
+      ],
+      "capture_delta_minor": -1000,
+      "refund_delta_minor": 0,
+      "source_event_ids": {
+        "orders": [
+          "ord-7"
+        ],
+        "settlements": []
+      }
+    },
+    {
+      "order_id": "O-104",
+      "currency": "EUR",
+      "expected_captured": 0,
+      "observed_captured": 1200,
+      "expected_refunded": 0,
+      "observed_refunded": 0,
+      "status": "review",
+      "reasons": [
+        "unexpected_settlement",
+        "capture_total_differs"
+      ],
+      "capture_delta_minor": 1200,
+      "refund_delta_minor": 0,
+      "source_event_ids": {
+        "orders": [],
+        "settlements": [
+          "set-6"
+        ]
+      }
+    },
+    {
+      "order_id": "O-105",
+      "currency": "JPY",
+      "expected_captured": 780,
+      "observed_captured": 0,
+      "expected_refunded": 0,
+      "observed_refunded": 0,
+      "status": "review",
+      "reasons": [
+        "source_row_excluded",
+        "missing_settlement",
+        "capture_total_differs"
+      ],
+      "capture_delta_minor": -780,
+      "refund_delta_minor": 0,
+      "source_event_ids": {
+        "orders": [
+          "ord-8"
+        ],
+        "settlements": []
+      }
+    },
+    {
+      "order_id": "O-106",
+      "currency": "USD",
+      "expected_captured": 1000,
+      "observed_captured": 1000,
+      "expected_refunded": 1100,
+      "observed_refunded": 1100,
+      "status": "review",
+      "reasons": [
+        "orders_refund_exceeds_capture",
+        "settlements_refund_exceeds_capture"
+      ],
+      "capture_delta_minor": 0,
+      "refund_delta_minor": 0,
+      "source_event_ids": {
+        "orders": [
+          "ord-10",
+          "ord-9"
+        ],
+        "settlements": [
+          "set-8",
+          "set-9"
+        ]
+      }
+    },
+    {
+      "order_id": "O-107",
+      "currency": "USD",
+      "expected_captured": 900,
+      "observed_captured": 900,
+      "expected_refunded": 0,
+      "observed_refunded": 0,
+      "status": "review",
+      "reasons": [
+        "source_row_excluded"
+      ],
+      "capture_delta_minor": 0,
+      "refund_delta_minor": 0,
+      "source_event_ids": {
+        "orders": [
+          "ord-11"
+        ],
+        "settlements": [
+          "set-11"
+        ]
+      }
+    },
+    {
+      "order_id": "O-108",
+      "currency": "EUR",
+      "expected_captured": 3000,
+      "observed_captured": 3000,
+      "expected_refunded": 0,
+      "observed_refunded": 0,
+      "status": "matched",
+      "reasons": [],
+      "capture_delta_minor": 0,
+      "refund_delta_minor": 0,
+      "source_event_ids": {
+        "orders": [
+          "ord-12"
+        ],
+        "settlements": [
+          "set-12"
+        ]
+      }
+    }
+  ],
+  "input_issues": [
+    {
+      "source": "settlements",
+      "line": 4,
+      "event_id": "set-2",
+      "order_id": "O-100",
+      "code": "duplicate_row",
+      "detail": "exact repeat counted once"
+    },
+    {
+      "source": "settlements",
+      "line": 9,
+      "event_id": "set-7",
+      "order_id": "O-105",
+      "code": "conflicting_event_id",
+      "detail": "event excluded"
+    },
+    {
+      "source": "settlements",
+      "line": 10,
+      "event_id": "set-7",
+      "order_id": "O-105",
+      "code": "conflicting_event_id",
+      "detail": "event excluded"
+    },
+    {
+      "source": "settlements",
+      "line": 13,
+      "event_id": "set-10",
+      "order_id": "O-107",
+      "code": "invalid_row",
+      "detail": "captures must be positive and refunds negative"
+    }
+  ]
+}
