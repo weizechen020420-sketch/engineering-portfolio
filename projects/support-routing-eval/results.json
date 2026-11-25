@@ -1,0 +1,366 @@
+{
+  "validation_tickets": 20,
+  "test_tickets": 37,
+  "thresholds": {
+    "min_score": 1,
+    "min_margin": 3
+  },
+  "first_match": {
+    "overall": {
+      "tickets": 37,
+      "auto_routed": 30,
+      "wrong_auto_routes": 10,
+      "manual_reviews": 7,
+      "coverage": 0.811,
+      "auto_route_precision": 0.667,
+      "needed_review_caught": 0.4,
+      "unsupported_evidence": 0,
+      "total_cost": 57
+    },
+    "by_slice": {
+      "ambiguous": {
+        "tickets": 5,
+        "auto_routed": 4,
+        "wrong_auto_routes": 4,
+        "manual_reviews": 1,
+        "coverage": 0.8,
+        "auto_route_precision": 0.0,
+        "needed_review_caught": 0.2,
+        "unsupported_evidence": 0,
+        "total_cost": 21
+      },
+      "cross_mention": {
+        "tickets": 6,
+        "auto_routed": 6,
+        "wrong_auto_routes": 4,
+        "manual_reviews": 0,
+        "coverage": 1.0,
+        "auto_route_precision": 0.333,
+        "needed_review_caught": null,
+        "unsupported_evidence": 0,
+        "total_cost": 20
+      },
+      "direct": {
+        "tickets": 16,
+        "auto_routed": 16,
+        "wrong_auto_routes": 0,
+        "manual_reviews": 0,
+        "coverage": 1.0,
+        "auto_route_precision": 1.0,
+        "needed_review_caught": null,
+        "unsupported_evidence": 0,
+        "total_cost": 0
+      },
+      "out_of_scope": {
+        "tickets": 5,
+        "auto_routed": 2,
+        "wrong_auto_routes": 2,
+        "manual_reviews": 3,
+        "coverage": 0.4,
+        "auto_route_precision": 0.0,
+        "needed_review_caught": 0.6,
+        "unsupported_evidence": 0,
+        "total_cost": 13
+      },
+      "paraphrase": {
+        "tickets": 5,
+        "auto_routed": 2,
+        "wrong_auto_routes": 0,
+        "manual_reviews": 3,
+        "coverage": 0.4,
+        "auto_route_precision": 1.0,
+        "needed_review_caught": null,
+        "unsupported_evidence": 0,
+        "total_cost": 3
+      }
+    },
+    "confusion_counts": {
+      "account -> account": 5,
+      "account -> review": 1,
+      "billing -> billing": 5,
+      "delivery -> billing": 1,
+      "delivery -> delivery": 3,
+      "delivery -> review": 1,
+      "returns -> billing": 1,
+      "returns -> delivery": 1,
+      "returns -> returns": 4,
+      "review -> account": 2,
+      "review -> billing": 2,
+      "review -> delivery": 2,
+      "review -> review": 4,
+      "technical -> account": 1,
+      "technical -> review": 1,
+      "technical -> technical": 3
+    },
+    "errors": [
+      {
+        "id": "T017",
+        "expected": "delivery",
+        "predicted": "billing",
+        "slice": "cross_mention",
+        "evidence": [
+          "receipt"
+        ],
+        "evidence_grounded": true
+      },
+      {
+        "id": "T018",
+        "expected": "returns",
+        "predicted": "billing",
+        "slice": "cross_mention",
+        "evidence": [
+          "payment"
+        ],
+        "evidence_grounded": true
+      },
+      {
+        "id": "T019",
+        "expected": "technical",
+        "predicted": "account",
+        "slice": "cross_mention",
+        "evidence": [
+          "login"
+        ],
+        "evidence_grounded": true
+      },
+      {
+        "id": "T021",
+        "expected": "review",
+        "predicted": "account",
+        "slice": "ambiguous",
+        "evidence": [
+          "account"
+        ],
+        "evidence_grounded": true
+      },
+      {
+        "id": "T022",
+        "expected": "review",
+        "predicted": "account",
+        "slice": "ambiguous",
+        "evidence": [
+          "login"
+        ],
+        "evidence_grounded": true
+      },
+      {
+        "id": "T023",
+        "expected": "review",
+        "predicted": "delivery",
+        "slice": "ambiguous",
+        "evidence": [
+          "parcel"
+        ],
+        "evidence_grounded": true
+      },
+      {
+        "id": "T027",
+        "expected": "review",
+        "predicted": "delivery",
+        "slice": "out_of_scope",
+        "evidence": [
+          "courier"
+        ],
+        "evidence_grounded": true
+      },
+      {
+        "id": "T029",
+        "expected": "account",
+        "predicted": "review",
+        "slice": "paraphrase",
+        "evidence": [],
+        "evidence_grounded": false
+      },
+      {
+        "id": "T030",
+        "expected": "delivery",
+        "predicted": "review",
+        "slice": "paraphrase",
+        "evidence": [],
+        "evidence_grounded": false
+      },
+      {
+        "id": "T032",
+        "expected": "technical",
+        "predicted": "review",
+        "slice": "paraphrase",
+        "evidence": [],
+        "evidence_grounded": false
+      },
+      {
+        "id": "T034",
+        "expected": "review",
+        "predicted": "billing",
+        "slice": "out_of_scope",
+        "evidence": [
+          "invoice"
+        ],
+        "evidence_grounded": true
+      },
+      {
+        "id": "T035",
+        "expected": "returns",
+        "predicted": "delivery",
+        "slice": "cross_mention",
+        "evidence": [
+          "tracking"
+        ],
+        "evidence_grounded": true
+      },
+      {
+        "id": "T037",
+        "expected": "review",
+        "predicted": "billing",
+        "slice": "ambiguous",
+        "evidence": [
+          "invoice"
+        ],
+        "evidence_grounded": true
+      }
+    ]
+  },
+  "selective": {
+    "overall": {
+      "tickets": 37,
+      "auto_routed": 22,
+      "wrong_auto_routes": 1,
+      "manual_reviews": 15,
+      "coverage": 0.595,
+      "auto_route_precision": 0.955,
+      "needed_review_caught": 0.9,
+      "unsupported_evidence": 0,
+      "total_cost": 20
+    },
+    "by_slice": {
+      "ambiguous": {
+        "tickets": 5,
+        "auto_routed": 0,
+        "wrong_auto_routes": 0,
+        "manual_reviews": 5,
+        "coverage": 0.0,
+        "auto_route_precision": null,
+        "needed_review_caught": 1.0,
+        "unsupported_evidence": 0,
+        "total_cost": 5
+      },
+      "cross_mention": {
+        "tickets": 6,
+        "auto_routed": 4,
+        "wrong_auto_routes": 0,
+        "manual_reviews": 2,
+        "coverage": 0.667,
+        "auto_route_precision": 1.0,
+        "needed_review_caught": null,
+        "unsupported_evidence": 0,
+        "total_cost": 2
+      },
+      "direct": {
+        "tickets": 16,
+        "auto_routed": 16,
+        "wrong_auto_routes": 0,
+        "manual_reviews": 0,
+        "coverage": 1.0,
+        "auto_route_precision": 1.0,
+        "needed_review_caught": null,
+        "unsupported_evidence": 0,
+        "total_cost": 0
+      },
+      "out_of_scope": {
+        "tickets": 5,
+        "auto_routed": 1,
+        "wrong_auto_routes": 1,
+        "manual_reviews": 4,
+        "coverage": 0.2,
+        "auto_route_precision": 0.0,
+        "needed_review_caught": 0.8,
+        "unsupported_evidence": 0,
+        "total_cost": 9
+      },
+      "paraphrase": {
+        "tickets": 5,
+        "auto_routed": 1,
+        "wrong_auto_routes": 0,
+        "manual_reviews": 4,
+        "coverage": 0.2,
+        "auto_route_precision": 1.0,
+        "needed_review_caught": null,
+        "unsupported_evidence": 0,
+        "total_cost": 4
+      }
+    },
+    "confusion_counts": {
+      "account -> account": 5,
+      "account -> review": 1,
+      "billing -> billing": 4,
+      "billing -> review": 1,
+      "delivery -> delivery": 4,
+      "delivery -> review": 1,
+      "returns -> returns": 4,
+      "returns -> review": 2,
+      "review -> billing": 1,
+      "review -> review": 9,
+      "technical -> review": 1,
+      "technical -> technical": 4
+    },
+    "errors": [
+      {
+        "id": "T018",
+        "expected": "returns",
+        "predicted": "review",
+        "slice": "cross_mention",
+        "evidence": [],
+        "evidence_grounded": false
+      },
+      {
+        "id": "T029",
+        "expected": "account",
+        "predicted": "review",
+        "slice": "paraphrase",
+        "evidence": [],
+        "evidence_grounded": false
+      },
+      {
+        "id": "T030",
+        "expected": "delivery",
+        "predicted": "review",
+        "slice": "paraphrase",
+        "evidence": [],
+        "evidence_grounded": false
+      },
+      {
+        "id": "T032",
+        "expected": "technical",
+        "predicted": "review",
+        "slice": "paraphrase",
+        "evidence": [],
+        "evidence_grounded": false
+      },
+      {
+        "id": "T033",
+        "expected": "billing",
+        "predicted": "review",
+        "slice": "paraphrase",
+        "evidence": [],
+        "evidence_grounded": false
+      },
+      {
+        "id": "T034",
+        "expected": "review",
+        "predicted": "billing",
+        "slice": "out_of_scope",
+        "evidence": [
+          "invoice"
+        ],
+        "evidence_grounded": true
+      },
+      {
+        "id": "T035",
+        "expected": "returns",
+        "predicted": "review",
+        "slice": "cross_mention",
+        "evidence": [],
+        "evidence_grounded": false
+      }
+    ]
+  }
+}

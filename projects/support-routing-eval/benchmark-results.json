@@ -1,0 +1,1327 @@
+{
+  "data": {
+    "source": "authored scenario fixtures",
+    "split_policy": "templates and slot values vary by split",
+    "removed_normalized_overlap": {}
+  },
+  "split_sizes": {
+    "train": {
+      "tickets": 92,
+      "scenario_groups": 48,
+      "out_of_scope": 0
+    },
+    "validation": {
+      "tickets": 62,
+      "scenario_groups": 33,
+      "out_of_scope": 15
+    },
+    "test": {
+      "tickets": 68,
+      "scenario_groups": 37,
+      "out_of_scope": 21
+    }
+  },
+  "in_scope_intents": 8,
+  "character_weight": 0.35,
+  "costs": {
+    "wrong_queue": 5,
+    "out_of_scope_route": 8,
+    "manual_review": 1
+  },
+  "validation_coverage_target": 0.55,
+  "policy_selected_by_validation": "hybrid_gated",
+  "word_closed": {
+    "overall": {
+      "tickets": 68,
+      "in_scope": 47,
+      "out_of_scope": 21,
+      "routed": 68,
+      "reviewed": 0,
+      "correct_automatic_routes": 25,
+      "wrong_in_scope_routes": 22,
+      "out_of_scope_routed": 21,
+      "coverage": 1.0,
+      "routed_precision": 0.367647,
+      "out_of_scope_recall": 0.0,
+      "cost_points": 278
+    },
+    "by_slice": {
+      "ambiguous": {
+        "tickets": 6,
+        "in_scope": 0,
+        "out_of_scope": 6,
+        "routed": 6,
+        "reviewed": 0,
+        "correct_automatic_routes": 0,
+        "wrong_in_scope_routes": 0,
+        "out_of_scope_routed": 6,
+        "coverage": 1.0,
+        "routed_precision": 0.0,
+        "out_of_scope_recall": 0.0,
+        "cost_points": 48
+      },
+      "cross_mention": {
+        "tickets": 16,
+        "in_scope": 16,
+        "out_of_scope": 0,
+        "routed": 16,
+        "reviewed": 0,
+        "correct_automatic_routes": 10,
+        "wrong_in_scope_routes": 6,
+        "out_of_scope_routed": 0,
+        "coverage": 1.0,
+        "routed_precision": 0.625,
+        "out_of_scope_recall": null,
+        "cost_points": 30
+      },
+      "far_oos": {
+        "tickets": 4,
+        "in_scope": 0,
+        "out_of_scope": 4,
+        "routed": 4,
+        "reviewed": 0,
+        "correct_automatic_routes": 0,
+        "wrong_in_scope_routes": 0,
+        "out_of_scope_routed": 4,
+        "coverage": 1.0,
+        "routed_precision": 0.0,
+        "out_of_scope_recall": 0.0,
+        "cost_points": 32
+      },
+      "in_scope": {
+        "tickets": 31,
+        "in_scope": 31,
+        "out_of_scope": 0,
+        "routed": 31,
+        "reviewed": 0,
+        "correct_automatic_routes": 15,
+        "wrong_in_scope_routes": 16,
+        "out_of_scope_routed": 0,
+        "coverage": 1.0,
+        "routed_precision": 0.483871,
+        "out_of_scope_recall": null,
+        "cost_points": 80
+      },
+      "near_oos": {
+        "tickets": 11,
+        "in_scope": 0,
+        "out_of_scope": 11,
+        "routed": 11,
+        "reviewed": 0,
+        "correct_automatic_routes": 0,
+        "wrong_in_scope_routes": 0,
+        "out_of_scope_routed": 11,
+        "coverage": 1.0,
+        "routed_precision": 0.0,
+        "out_of_scope_recall": 0.0,
+        "cost_points": 88
+      }
+    },
+    "confusion_pairs": [
+      {
+        "expected": "damaged_item",
+        "action": "damaged_item",
+        "count": 2
+      },
+      {
+        "expected": "damaged_item",
+        "action": "invoice_copy",
+        "count": 2
+      },
+      {
+        "expected": "damaged_item",
+        "action": "sync_error",
+        "count": 2
+      },
+      {
+        "expected": "duplicate_charge",
+        "action": "damaged_item",
+        "count": 2
+      },
+      {
+        "expected": "duplicate_charge",
+        "action": "duplicate_charge",
+        "count": 2
+      },
+      {
+        "expected": "duplicate_charge",
+        "action": "invoice_copy",
+        "count": 2
+      },
+      {
+        "expected": "invoice_copy",
+        "action": "invoice_copy",
+        "count": 6
+      },
+      {
+        "expected": "late_delivery",
+        "action": "damaged_item",
+        "count": 2
+      },
+      {
+        "expected": "late_delivery",
+        "action": "duplicate_charge",
+        "count": 2
+      },
+      {
+        "expected": "late_delivery",
+        "action": "return_label",
+        "count": 2
+      },
+      {
+        "expected": "out_of_scope",
+        "action": "damaged_item",
+        "count": 3
+      },
+      {
+        "expected": "out_of_scope",
+        "action": "duplicate_charge",
+        "count": 3
+      },
+      {
+        "expected": "out_of_scope",
+        "action": "invoice_copy",
+        "count": 2
+      },
+      {
+        "expected": "out_of_scope",
+        "action": "late_delivery",
+        "count": 2
+      },
+      {
+        "expected": "out_of_scope",
+        "action": "password_reset",
+        "count": 4
+      },
+      {
+        "expected": "out_of_scope",
+        "action": "refund_status",
+        "count": 3
+      },
+      {
+        "expected": "out_of_scope",
+        "action": "return_label",
+        "count": 2
+      },
+      {
+        "expected": "out_of_scope",
+        "action": "sync_error",
+        "count": 2
+      },
+      {
+        "expected": "password_reset",
+        "action": "password_reset",
+        "count": 3
+      },
+      {
+        "expected": "password_reset",
+        "action": "sync_error",
+        "count": 2
+      },
+      {
+        "expected": "refund_status",
+        "action": "invoice_copy",
+        "count": 2
+      },
+      {
+        "expected": "refund_status",
+        "action": "late_delivery",
+        "count": 2
+      },
+      {
+        "expected": "refund_status",
+        "action": "refund_status",
+        "count": 2
+      },
+      {
+        "expected": "return_label",
+        "action": "damaged_item",
+        "count": 2
+      },
+      {
+        "expected": "return_label",
+        "action": "return_label",
+        "count": 4
+      },
+      {
+        "expected": "sync_error",
+        "action": "sync_error",
+        "count": 6
+      }
+    ],
+    "failure_examples": {
+      "unsupported_routed": [
+        {
+          "ticket_id": "test/unsupported/01/1",
+          "expected": "out_of_scope",
+          "action": "refund_status",
+          "top_intent": "refund_status",
+          "similarity": 0.19854208,
+          "margin": 0.03632666
+        },
+        {
+          "ticket_id": "test/unsupported/01/2",
+          "expected": "out_of_scope",
+          "action": "refund_status",
+          "top_intent": "refund_status",
+          "similarity": 0.19854208,
+          "margin": 0.03632666
+        },
+        {
+          "ticket_id": "test/unsupported/02/1",
+          "expected": "out_of_scope",
+          "action": "return_label",
+          "top_intent": "return_label",
+          "similarity": 0.21202714,
+          "margin": 0.00010342
+        },
+        {
+          "ticket_id": "test/unsupported/02/2",
+          "expected": "out_of_scope",
+          "action": "return_label",
+          "top_intent": "return_label",
+          "similarity": 0.21202714,
+          "margin": 0.00010342
+        }
+      ],
+      "wrong_intent": [
+        {
+          "ticket_id": "test/damaged_item/01/1",
+          "expected": "damaged_item",
+          "action": "invoice_copy",
+          "top_intent": "invoice_copy",
+          "similarity": 0.23035771,
+          "margin": 0.07267662
+        },
+        {
+          "ticket_id": "test/damaged_item/01/2",
+          "expected": "damaged_item",
+          "action": "invoice_copy",
+          "top_intent": "invoice_copy",
+          "similarity": 0.23035771,
+          "margin": 0.07267662
+        },
+        {
+          "ticket_id": "test/damaged_item/02/1",
+          "expected": "damaged_item",
+          "action": "sync_error",
+          "top_intent": "sync_error",
+          "similarity": 0.17326983,
+          "margin": 0.00810699
+        },
+        {
+          "ticket_id": "test/damaged_item/02/2",
+          "expected": "damaged_item",
+          "action": "sync_error",
+          "top_intent": "sync_error",
+          "similarity": 0.17326983,
+          "margin": 0.00810699
+        }
+      ]
+    }
+  },
+  "word_gated": {
+    "overall": {
+      "tickets": 68,
+      "in_scope": 47,
+      "out_of_scope": 21,
+      "routed": 43,
+      "reviewed": 25,
+      "correct_automatic_routes": 21,
+      "wrong_in_scope_routes": 16,
+      "out_of_scope_routed": 6,
+      "coverage": 0.632353,
+      "routed_precision": 0.488372,
+      "out_of_scope_recall": 0.714286,
+      "cost_points": 153
+    },
+    "by_slice": {
+      "ambiguous": {
+        "tickets": 6,
+        "in_scope": 0,
+        "out_of_scope": 6,
+        "routed": 2,
+        "reviewed": 4,
+        "correct_automatic_routes": 0,
+        "wrong_in_scope_routes": 0,
+        "out_of_scope_routed": 2,
+        "coverage": 0.333333,
+        "routed_precision": 0.0,
+        "out_of_scope_recall": 0.666667,
+        "cost_points": 20
+      },
+      "cross_mention": {
+        "tickets": 16,
+        "in_scope": 16,
+        "out_of_scope": 0,
+        "routed": 12,
+        "reviewed": 4,
+        "correct_automatic_routes": 8,
+        "wrong_in_scope_routes": 4,
+        "out_of_scope_routed": 0,
+        "coverage": 0.75,
+        "routed_precision": 0.666667,
+        "out_of_scope_recall": null,
+        "cost_points": 24
+      },
+      "far_oos": {
+        "tickets": 4,
+        "in_scope": 0,
+        "out_of_scope": 4,
+        "routed": 1,
+        "reviewed": 3,
+        "correct_automatic_routes": 0,
+        "wrong_in_scope_routes": 0,
+        "out_of_scope_routed": 1,
+        "coverage": 0.25,
+        "routed_precision": 0.0,
+        "out_of_scope_recall": 0.75,
+        "cost_points": 11
+      },
+      "in_scope": {
+        "tickets": 31,
+        "in_scope": 31,
+        "out_of_scope": 0,
+        "routed": 25,
+        "reviewed": 6,
+        "correct_automatic_routes": 13,
+        "wrong_in_scope_routes": 12,
+        "out_of_scope_routed": 0,
+        "coverage": 0.806452,
+        "routed_precision": 0.52,
+        "out_of_scope_recall": null,
+        "cost_points": 66
+      },
+      "near_oos": {
+        "tickets": 11,
+        "in_scope": 0,
+        "out_of_scope": 11,
+        "routed": 3,
+        "reviewed": 8,
+        "correct_automatic_routes": 0,
+        "wrong_in_scope_routes": 0,
+        "out_of_scope_routed": 3,
+        "coverage": 0.272727,
+        "routed_precision": 0.0,
+        "out_of_scope_recall": 0.727273,
+        "cost_points": 32
+      }
+    },
+    "confusion_pairs": [
+      {
+        "expected": "damaged_item",
+        "action": "invoice_copy",
+        "count": 2
+      },
+      {
+        "expected": "damaged_item",
+        "action": "manual_review",
+        "count": 4
+      },
+      {
+        "expected": "duplicate_charge",
+        "action": "damaged_item",
+        "count": 2
+      },
+      {
+        "expected": "duplicate_charge",
+        "action": "duplicate_charge",
+        "count": 2
+      },
+      {
+        "expected": "duplicate_charge",
+        "action": "invoice_copy",
+        "count": 2
+      },
+      {
+        "expected": "invoice_copy",
+        "action": "invoice_copy",
+        "count": 6
+      },
+      {
+        "expected": "late_delivery",
+        "action": "damaged_item",
+        "count": 2
+      },
+      {
+        "expected": "late_delivery",
+        "action": "manual_review",
+        "count": 4
+      },
+      {
+        "expected": "out_of_scope",
+        "action": "damaged_item",
+        "count": 1
+      },
+      {
+        "expected": "out_of_scope",
+        "action": "duplicate_charge",
+        "count": 1
+      },
+      {
+        "expected": "out_of_scope",
+        "action": "invoice_copy",
+        "count": 2
+      },
+      {
+        "expected": "out_of_scope",
+        "action": "manual_review",
+        "count": 15
+      },
+      {
+        "expected": "out_of_scope",
+        "action": "refund_status",
+        "count": 2
+      },
+      {
+        "expected": "password_reset",
+        "action": "password_reset",
+        "count": 3
+      },
+      {
+        "expected": "password_reset",
+        "action": "sync_error",
+        "count": 2
+      },
+      {
+        "expected": "refund_status",
+        "action": "invoice_copy",
+        "count": 2
+      },
+      {
+        "expected": "refund_status",
+        "action": "late_delivery",
+        "count": 2
+      },
+      {
+        "expected": "refund_status",
+        "action": "refund_status",
+        "count": 2
+      },
+      {
+        "expected": "return_label",
+        "action": "damaged_item",
+        "count": 2
+      },
+      {
+        "expected": "return_label",
+        "action": "return_label",
+        "count": 4
+      },
+      {
+        "expected": "sync_error",
+        "action": "manual_review",
+        "count": 2
+      },
+      {
+        "expected": "sync_error",
+        "action": "sync_error",
+        "count": 4
+      }
+    ],
+    "failure_examples": {
+      "reviewed_in_scope": [
+        {
+          "ticket_id": "test/damaged_item/02/1",
+          "expected": "damaged_item",
+          "action": "manual_review",
+          "top_intent": "sync_error",
+          "similarity": 0.17326983,
+          "margin": 0.00810699
+        },
+        {
+          "ticket_id": "test/damaged_item/02/2",
+          "expected": "damaged_item",
+          "action": "manual_review",
+          "top_intent": "sync_error",
+          "similarity": 0.17326983,
+          "margin": 0.00810699
+        },
+        {
+          "ticket_id": "test/damaged_item/03/1",
+          "expected": "damaged_item",
+          "action": "manual_review",
+          "top_intent": "damaged_item",
+          "similarity": 0.1905558,
+          "margin": 0.01739631
+        },
+        {
+          "ticket_id": "test/damaged_item/03/2",
+          "expected": "damaged_item",
+          "action": "manual_review",
+          "top_intent": "damaged_item",
+          "similarity": 0.1905558,
+          "margin": 0.01739631
+        }
+      ],
+      "unsupported_routed": [
+        {
+          "ticket_id": "test/unsupported/01/1",
+          "expected": "out_of_scope",
+          "action": "refund_status",
+          "top_intent": "refund_status",
+          "similarity": 0.19854208,
+          "margin": 0.03632666
+        },
+        {
+          "ticket_id": "test/unsupported/01/2",
+          "expected": "out_of_scope",
+          "action": "refund_status",
+          "top_intent": "refund_status",
+          "similarity": 0.19854208,
+          "margin": 0.03632666
+        },
+        {
+          "ticket_id": "test/unsupported/05/1",
+          "expected": "out_of_scope",
+          "action": "damaged_item",
+          "top_intent": "damaged_item",
+          "similarity": 0.22915358,
+          "margin": 0.1083404
+        },
+        {
+          "ticket_id": "test/unsupported/08/1",
+          "expected": "out_of_scope",
+          "action": "invoice_copy",
+          "top_intent": "invoice_copy",
+          "similarity": 0.22316079,
+          "margin": 0.0429634
+        }
+      ],
+      "wrong_intent": [
+        {
+          "ticket_id": "test/damaged_item/01/1",
+          "expected": "damaged_item",
+          "action": "invoice_copy",
+          "top_intent": "invoice_copy",
+          "similarity": 0.23035771,
+          "margin": 0.07267662
+        },
+        {
+          "ticket_id": "test/damaged_item/01/2",
+          "expected": "damaged_item",
+          "action": "invoice_copy",
+          "top_intent": "invoice_copy",
+          "similarity": 0.23035771,
+          "margin": 0.07267662
+        },
+        {
+          "ticket_id": "test/duplicate_charge/01/1",
+          "expected": "duplicate_charge",
+          "action": "damaged_item",
+          "top_intent": "damaged_item",
+          "similarity": 0.19869324,
+          "margin": 0.08434413
+        },
+        {
+          "ticket_id": "test/duplicate_charge/01/2",
+          "expected": "duplicate_charge",
+          "action": "damaged_item",
+          "top_intent": "damaged_item",
+          "similarity": 0.19869324,
+          "margin": 0.08434413
+        }
+      ]
+    },
+    "gate": {
+      "min_similarity": 0.19140016,
+      "min_margin": 0.0328541
+    },
+    "validation": {
+      "tickets": 62,
+      "in_scope": 47,
+      "out_of_scope": 15,
+      "routed": 36,
+      "reviewed": 26,
+      "correct_automatic_routes": 30,
+      "wrong_in_scope_routes": 2,
+      "out_of_scope_routed": 4,
+      "coverage": 0.580645,
+      "routed_precision": 0.833333,
+      "out_of_scope_recall": 0.733333,
+      "cost_points": 68
+    },
+    "validation_coverage_target_met": true,
+    "operating_points": [
+      {
+        "validation_coverage_target": 0.4,
+        "validation": {
+          "tickets": 62,
+          "in_scope": 47,
+          "out_of_scope": 15,
+          "routed": 29,
+          "reviewed": 33,
+          "correct_automatic_routes": 29,
+          "wrong_in_scope_routes": 0,
+          "out_of_scope_routed": 0,
+          "coverage": 0.467742,
+          "routed_precision": 1.0,
+          "out_of_scope_recall": 1.0,
+          "cost_points": 33
+        },
+        "gate": {
+          "min_similarity": 0.19140016,
+          "min_margin": 0.05017608
+        },
+        "test": {
+          "tickets": 68,
+          "in_scope": 47,
+          "out_of_scope": 21,
+          "routed": 36,
+          "reviewed": 32,
+          "correct_automatic_routes": 21,
+          "wrong_in_scope_routes": 14,
+          "out_of_scope_routed": 1,
+          "coverage": 0.529412,
+          "routed_precision": 0.583333,
+          "out_of_scope_recall": 0.952381,
+          "cost_points": 110
+        }
+      },
+      {
+        "validation_coverage_target": 0.55,
+        "validation": {
+          "tickets": 62,
+          "in_scope": 47,
+          "out_of_scope": 15,
+          "routed": 36,
+          "reviewed": 26,
+          "correct_automatic_routes": 30,
+          "wrong_in_scope_routes": 2,
+          "out_of_scope_routed": 4,
+          "coverage": 0.580645,
+          "routed_precision": 0.833333,
+          "out_of_scope_recall": 0.733333,
+          "cost_points": 68
+        },
+        "gate": {
+          "min_similarity": 0.19140016,
+          "min_margin": 0.0328541
+        },
+        "test": {
+          "tickets": 68,
+          "in_scope": 47,
+          "out_of_scope": 21,
+          "routed": 43,
+          "reviewed": 25,
+          "correct_automatic_routes": 21,
+          "wrong_in_scope_routes": 16,
+          "out_of_scope_routed": 6,
+          "coverage": 0.632353,
+          "routed_precision": 0.488372,
+          "out_of_scope_recall": 0.714286,
+          "cost_points": 153
+        }
+      },
+      {
+        "validation_coverage_target": 0.7,
+        "validation": {
+          "tickets": 62,
+          "in_scope": 47,
+          "out_of_scope": 15,
+          "routed": 44,
+          "reviewed": 18,
+          "correct_automatic_routes": 32,
+          "wrong_in_scope_routes": 6,
+          "out_of_scope_routed": 6,
+          "coverage": 0.709677,
+          "routed_precision": 0.727273,
+          "out_of_scope_recall": 0.6,
+          "cost_points": 96
+        },
+        "gate": {
+          "min_similarity": 0.19140016,
+          "min_margin": 0.0
+        },
+        "test": {
+          "tickets": 68,
+          "in_scope": 47,
+          "out_of_scope": 21,
+          "routed": 49,
+          "reviewed": 19,
+          "correct_automatic_routes": 21,
+          "wrong_in_scope_routes": 18,
+          "out_of_scope_routed": 10,
+          "coverage": 0.720588,
+          "routed_precision": 0.428571,
+          "out_of_scope_recall": 0.52381,
+          "cost_points": 189
+        }
+      },
+      {
+        "validation_coverage_target": 0.85,
+        "validation": {
+          "tickets": 62,
+          "in_scope": 47,
+          "out_of_scope": 15,
+          "routed": 53,
+          "reviewed": 9,
+          "correct_automatic_routes": 35,
+          "wrong_in_scope_routes": 7,
+          "out_of_scope_routed": 11,
+          "coverage": 0.854839,
+          "routed_precision": 0.660377,
+          "out_of_scope_recall": 0.266667,
+          "cost_points": 132
+        },
+        "gate": {
+          "min_similarity": 0.14248093,
+          "min_margin": 0.00943651
+        },
+        "test": {
+          "tickets": 68,
+          "in_scope": 47,
+          "out_of_scope": 21,
+          "routed": 55,
+          "reviewed": 13,
+          "correct_automatic_routes": 25,
+          "wrong_in_scope_routes": 20,
+          "out_of_scope_routed": 10,
+          "coverage": 0.808824,
+          "routed_precision": 0.454545,
+          "out_of_scope_recall": 0.52381,
+          "cost_points": 193
+        }
+      },
+      {
+        "validation_coverage_target": 1.0,
+        "validation": {
+          "tickets": 62,
+          "in_scope": 47,
+          "out_of_scope": 15,
+          "routed": 62,
+          "reviewed": 0,
+          "correct_automatic_routes": 37,
+          "wrong_in_scope_routes": 10,
+          "out_of_scope_routed": 15,
+          "coverage": 1.0,
+          "routed_precision": 0.596774,
+          "out_of_scope_recall": 0.0,
+          "cost_points": 170
+        },
+        "gate": {
+          "min_similarity": 0.0,
+          "min_margin": 0.0
+        },
+        "test": {
+          "tickets": 68,
+          "in_scope": 47,
+          "out_of_scope": 21,
+          "routed": 68,
+          "reviewed": 0,
+          "correct_automatic_routes": 25,
+          "wrong_in_scope_routes": 22,
+          "out_of_scope_routed": 21,
+          "coverage": 1.0,
+          "routed_precision": 0.367647,
+          "out_of_scope_recall": 0.0,
+          "cost_points": 278
+        }
+      }
+    ],
+    "paired_cost_interval_vs_word_closed": {
+      "measure": "fewer cost points per ticket",
+      "scenario_groups": 37,
+      "repetitions": 400,
+      "lower_95": 0.9375,
+      "upper_95": 2.927536
+    }
+  },
+  "hybrid_gated": {
+    "overall": {
+      "tickets": 68,
+      "in_scope": 47,
+      "out_of_scope": 21,
+      "routed": 37,
+      "reviewed": 31,
+      "correct_automatic_routes": 20,
+      "wrong_in_scope_routes": 12,
+      "out_of_scope_routed": 5,
+      "coverage": 0.544118,
+      "routed_precision": 0.540541,
+      "out_of_scope_recall": 0.761905,
+      "cost_points": 131
+    },
+    "by_slice": {
+      "ambiguous": {
+        "tickets": 6,
+        "in_scope": 0,
+        "out_of_scope": 6,
+        "routed": 2,
+        "reviewed": 4,
+        "correct_automatic_routes": 0,
+        "wrong_in_scope_routes": 0,
+        "out_of_scope_routed": 2,
+        "coverage": 0.333333,
+        "routed_precision": 0.0,
+        "out_of_scope_recall": 0.666667,
+        "cost_points": 20
+      },
+      "cross_mention": {
+        "tickets": 16,
+        "in_scope": 16,
+        "out_of_scope": 0,
+        "routed": 12,
+        "reviewed": 4,
+        "correct_automatic_routes": 8,
+        "wrong_in_scope_routes": 4,
+        "out_of_scope_routed": 0,
+        "coverage": 0.75,
+        "routed_precision": 0.666667,
+        "out_of_scope_recall": null,
+        "cost_points": 24
+      },
+      "far_oos": {
+        "tickets": 4,
+        "in_scope": 0,
+        "out_of_scope": 4,
+        "routed": 1,
+        "reviewed": 3,
+        "correct_automatic_routes": 0,
+        "wrong_in_scope_routes": 0,
+        "out_of_scope_routed": 1,
+        "coverage": 0.25,
+        "routed_precision": 0.0,
+        "out_of_scope_recall": 0.75,
+        "cost_points": 11
+      },
+      "in_scope": {
+        "tickets": 31,
+        "in_scope": 31,
+        "out_of_scope": 0,
+        "routed": 20,
+        "reviewed": 11,
+        "correct_automatic_routes": 12,
+        "wrong_in_scope_routes": 8,
+        "out_of_scope_routed": 0,
+        "coverage": 0.645161,
+        "routed_precision": 0.6,
+        "out_of_scope_recall": null,
+        "cost_points": 51
+      },
+      "near_oos": {
+        "tickets": 11,
+        "in_scope": 0,
+        "out_of_scope": 11,
+        "routed": 2,
+        "reviewed": 9,
+        "correct_automatic_routes": 0,
+        "wrong_in_scope_routes": 0,
+        "out_of_scope_routed": 2,
+        "coverage": 0.181818,
+        "routed_precision": 0.0,
+        "out_of_scope_recall": 0.818182,
+        "cost_points": 25
+      }
+    },
+    "confusion_pairs": [
+      {
+        "expected": "damaged_item",
+        "action": "manual_review",
+        "count": 6
+      },
+      {
+        "expected": "duplicate_charge",
+        "action": "duplicate_charge",
+        "count": 2
+      },
+      {
+        "expected": "duplicate_charge",
+        "action": "manual_review",
+        "count": 4
+      },
+      {
+        "expected": "invoice_copy",
+        "action": "invoice_copy",
+        "count": 6
+      },
+      {
+        "expected": "late_delivery",
+        "action": "damaged_item",
+        "count": 2
+      },
+      {
+        "expected": "late_delivery",
+        "action": "duplicate_charge",
+        "count": 2
+      },
+      {
+        "expected": "late_delivery",
+        "action": "manual_review",
+        "count": 2
+      },
+      {
+        "expected": "out_of_scope",
+        "action": "damaged_item",
+        "count": 1
+      },
+      {
+        "expected": "out_of_scope",
+        "action": "invoice_copy",
+        "count": 2
+      },
+      {
+        "expected": "out_of_scope",
+        "action": "manual_review",
+        "count": 16
+      },
+      {
+        "expected": "out_of_scope",
+        "action": "refund_status",
+        "count": 2
+      },
+      {
+        "expected": "password_reset",
+        "action": "password_reset",
+        "count": 3
+      },
+      {
+        "expected": "password_reset",
+        "action": "sync_error",
+        "count": 2
+      },
+      {
+        "expected": "refund_status",
+        "action": "invoice_copy",
+        "count": 2
+      },
+      {
+        "expected": "refund_status",
+        "action": "late_delivery",
+        "count": 2
+      },
+      {
+        "expected": "refund_status",
+        "action": "refund_status",
+        "count": 2
+      },
+      {
+        "expected": "return_label",
+        "action": "damaged_item",
+        "count": 2
+      },
+      {
+        "expected": "return_label",
+        "action": "return_label",
+        "count": 4
+      },
+      {
+        "expected": "sync_error",
+        "action": "manual_review",
+        "count": 3
+      },
+      {
+        "expected": "sync_error",
+        "action": "sync_error",
+        "count": 3
+      }
+    ],
+    "failure_examples": {
+      "reviewed_in_scope": [
+        {
+          "ticket_id": "test/damaged_item/01/1",
+          "expected": "damaged_item",
+          "action": "manual_review",
+          "top_intent": "invoice_copy",
+          "similarity": 0.2264014,
+          "margin": 0.04405079
+        },
+        {
+          "ticket_id": "test/damaged_item/01/2",
+          "expected": "damaged_item",
+          "action": "manual_review",
+          "top_intent": "invoice_copy",
+          "similarity": 0.22794601,
+          "margin": 0.04509686
+        },
+        {
+          "ticket_id": "test/damaged_item/02/1",
+          "expected": "damaged_item",
+          "action": "manual_review",
+          "top_intent": "invoice_copy",
+          "similarity": 0.17252869,
+          "margin": 0.00975498
+        },
+        {
+          "ticket_id": "test/damaged_item/02/2",
+          "expected": "damaged_item",
+          "action": "manual_review",
+          "top_intent": "invoice_copy",
+          "similarity": 0.17671913,
+          "margin": 0.01144952
+        }
+      ],
+      "unsupported_routed": [
+        {
+          "ticket_id": "test/unsupported/01/1",
+          "expected": "out_of_scope",
+          "action": "refund_status",
+          "top_intent": "refund_status",
+          "similarity": 0.22276913,
+          "margin": 0.04681656
+        },
+        {
+          "ticket_id": "test/unsupported/05/1",
+          "expected": "out_of_scope",
+          "action": "damaged_item",
+          "top_intent": "damaged_item",
+          "similarity": 0.22077118,
+          "margin": 0.04833164
+        },
+        {
+          "ticket_id": "test/unsupported/08/1",
+          "expected": "out_of_scope",
+          "action": "invoice_copy",
+          "top_intent": "invoice_copy",
+          "similarity": 0.26090626,
+          "margin": 0.07560865
+        },
+        {
+          "ticket_id": "test/unsupported/08/2",
+          "expected": "out_of_scope",
+          "action": "invoice_copy",
+          "top_intent": "invoice_copy",
+          "similarity": 0.2625954,
+          "margin": 0.07561844
+        }
+      ],
+      "wrong_intent": [
+        {
+          "ticket_id": "test/late_delivery/01/1",
+          "expected": "late_delivery",
+          "action": "damaged_item",
+          "top_intent": "damaged_item",
+          "similarity": 0.24816791,
+          "margin": 0.07576107
+        },
+        {
+          "ticket_id": "test/late_delivery/01/2",
+          "expected": "late_delivery",
+          "action": "damaged_item",
+          "top_intent": "damaged_item",
+          "similarity": 0.24916881,
+          "margin": 0.07677182
+        },
+        {
+          "ticket_id": "test/late_delivery/03/1",
+          "expected": "late_delivery",
+          "action": "duplicate_charge",
+          "top_intent": "duplicate_charge",
+          "similarity": 0.26928738,
+          "margin": 0.05552818
+        },
+        {
+          "ticket_id": "test/late_delivery/03/2",
+          "expected": "late_delivery",
+          "action": "duplicate_charge",
+          "top_intent": "duplicate_charge",
+          "similarity": 0.28318722,
+          "margin": 0.07059986
+        }
+      ]
+    },
+    "gate": {
+      "min_similarity": 0.21654606,
+      "min_margin": 0.04570746
+    },
+    "validation": {
+      "tickets": 62,
+      "in_scope": 47,
+      "out_of_scope": 15,
+      "routed": 35,
+      "reviewed": 27,
+      "correct_automatic_routes": 32,
+      "wrong_in_scope_routes": 0,
+      "out_of_scope_routed": 3,
+      "coverage": 0.564516,
+      "routed_precision": 0.914286,
+      "out_of_scope_recall": 0.8,
+      "cost_points": 51
+    },
+    "validation_coverage_target_met": true,
+    "operating_points": [
+      {
+        "validation_coverage_target": 0.4,
+        "validation": {
+          "tickets": 62,
+          "in_scope": 47,
+          "out_of_scope": 15,
+          "routed": 28,
+          "reviewed": 34,
+          "correct_automatic_routes": 28,
+          "wrong_in_scope_routes": 0,
+          "out_of_scope_routed": 0,
+          "coverage": 0.451613,
+          "routed_precision": 1.0,
+          "out_of_scope_recall": 1.0,
+          "cost_points": 34
+        },
+        "gate": {
+          "min_similarity": 0.2494191,
+          "min_margin": 0.02735168
+        },
+        "test": {
+          "tickets": 68,
+          "in_scope": 47,
+          "out_of_scope": 21,
+          "routed": 26,
+          "reviewed": 42,
+          "correct_automatic_routes": 16,
+          "wrong_in_scope_routes": 8,
+          "out_of_scope_routed": 2,
+          "coverage": 0.382353,
+          "routed_precision": 0.615385,
+          "out_of_scope_recall": 0.904762,
+          "cost_points": 98
+        }
+      },
+      {
+        "validation_coverage_target": 0.55,
+        "validation": {
+          "tickets": 62,
+          "in_scope": 47,
+          "out_of_scope": 15,
+          "routed": 35,
+          "reviewed": 27,
+          "correct_automatic_routes": 32,
+          "wrong_in_scope_routes": 0,
+          "out_of_scope_routed": 3,
+          "coverage": 0.564516,
+          "routed_precision": 0.914286,
+          "out_of_scope_recall": 0.8,
+          "cost_points": 51
+        },
+        "gate": {
+          "min_similarity": 0.21654606,
+          "min_margin": 0.04570746
+        },
+        "test": {
+          "tickets": 68,
+          "in_scope": 47,
+          "out_of_scope": 21,
+          "routed": 37,
+          "reviewed": 31,
+          "correct_automatic_routes": 20,
+          "wrong_in_scope_routes": 12,
+          "out_of_scope_routed": 5,
+          "coverage": 0.544118,
+          "routed_precision": 0.540541,
+          "out_of_scope_recall": 0.761905,
+          "cost_points": 131
+        }
+      },
+      {
+        "validation_coverage_target": 0.7,
+        "validation": {
+          "tickets": 62,
+          "in_scope": 47,
+          "out_of_scope": 15,
+          "routed": 44,
+          "reviewed": 18,
+          "correct_automatic_routes": 36,
+          "wrong_in_scope_routes": 0,
+          "out_of_scope_routed": 8,
+          "coverage": 0.709677,
+          "routed_precision": 0.818182,
+          "out_of_scope_recall": 0.466667,
+          "cost_points": 82
+        },
+        "gate": {
+          "min_similarity": 0.0,
+          "min_margin": 0.02735168
+        },
+        "test": {
+          "tickets": 68,
+          "in_scope": 47,
+          "out_of_scope": 21,
+          "routed": 45,
+          "reviewed": 23,
+          "correct_automatic_routes": 21,
+          "wrong_in_scope_routes": 14,
+          "out_of_scope_routed": 10,
+          "coverage": 0.661765,
+          "routed_precision": 0.466667,
+          "out_of_scope_recall": 0.52381,
+          "cost_points": 173
+        }
+      },
+      {
+        "validation_coverage_target": 0.85,
+        "validation": {
+          "tickets": 62,
+          "in_scope": 47,
+          "out_of_scope": 15,
+          "routed": 56,
+          "reviewed": 6,
+          "correct_automatic_routes": 40,
+          "wrong_in_scope_routes": 5,
+          "out_of_scope_routed": 11,
+          "coverage": 0.903226,
+          "routed_precision": 0.714286,
+          "out_of_scope_recall": 0.266667,
+          "cost_points": 119
+        },
+        "gate": {
+          "min_similarity": 0.15747345,
+          "min_margin": 0.0
+        },
+        "test": {
+          "tickets": 68,
+          "in_scope": 47,
+          "out_of_scope": 21,
+          "routed": 61,
+          "reviewed": 7,
+          "correct_automatic_routes": 23,
+          "wrong_in_scope_routes": 22,
+          "out_of_scope_routed": 16,
+          "coverage": 0.897059,
+          "routed_precision": 0.377049,
+          "out_of_scope_recall": 0.238095,
+          "cost_points": 245
+        }
+      },
+      {
+        "validation_coverage_target": 1.0,
+        "validation": {
+          "tickets": 62,
+          "in_scope": 47,
+          "out_of_scope": 15,
+          "routed": 62,
+          "reviewed": 0,
+          "correct_automatic_routes": 42,
+          "wrong_in_scope_routes": 5,
+          "out_of_scope_routed": 15,
+          "coverage": 1.0,
+          "routed_precision": 0.677419,
+          "out_of_scope_recall": 0.0,
+          "cost_points": 145
+        },
+        "gate": {
+          "min_similarity": 0.0,
+          "min_margin": 0.0
+        },
+        "test": {
+          "tickets": 68,
+          "in_scope": 47,
+          "out_of_scope": 21,
+          "routed": 68,
+          "reviewed": 0,
+          "correct_automatic_routes": 25,
+          "wrong_in_scope_routes": 22,
+          "out_of_scope_routed": 21,
+          "coverage": 1.0,
+          "routed_precision": 0.367647,
+          "out_of_scope_recall": 0.0,
+          "cost_points": 278
+        }
+      }
+    ],
+    "paired_cost_interval_vs_word_closed": {
+      "measure": "fewer cost points per ticket",
+      "scenario_groups": 37,
+      "repetitions": 400,
+      "lower_95": 1.164384,
+      "upper_95": 3.166667
+    }
+  }
+}
