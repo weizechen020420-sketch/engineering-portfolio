@@ -1,0 +1,186 @@
+{
+  "source": "authored synthetic product events",
+  "seed": 2027,
+  "first_cutoff": {
+    "window": {
+      "start": "2027-01-01T00:00:00Z",
+      "end": "2027-01-02T00:00:00Z",
+      "as_of": "2027-01-03T00:00:00Z",
+      "attribution_hours": 24
+    },
+    "data_quality": {
+      "input_rows": 473,
+      "unavailable_rows": 4,
+      "conflicting_ids": 1,
+      "repeat_rows_collapsed": 1,
+      "eligible_units": 200,
+      "immature_units": 0,
+      "crossover_units": 1
+    },
+    "standardization_exposures_by_market": {
+      "APAC": 100,
+      "EMEA": 100
+    },
+    "variants": {
+      "A": {
+        "exposed": 100,
+        "activated": 88,
+        "converted": 62,
+        "activation_pct": 88.0,
+        "conversion_pct": 62.0,
+        "conversion_from_activation_pct": 70.45,
+        "markets": {
+          "APAC": {
+            "exposed": 80,
+            "activated": 73,
+            "converted": 58,
+            "activation_pct": 91.25,
+            "conversion_pct": 72.5,
+            "conversion_from_activation_pct": 79.45
+          },
+          "EMEA": {
+            "exposed": 20,
+            "activated": 15,
+            "converted": 4,
+            "activation_pct": 75.0,
+            "conversion_pct": 20.0,
+            "conversion_from_activation_pct": 26.67
+          }
+        },
+        "standardized_conversion_pct": 46.25
+      },
+      "B": {
+        "exposed": 100,
+        "activated": 79,
+        "converted": 34,
+        "activation_pct": 79.0,
+        "conversion_pct": 34.0,
+        "conversion_from_activation_pct": 43.04,
+        "markets": {
+          "APAC": {
+            "exposed": 20,
+            "activated": 19,
+            "converted": 16,
+            "activation_pct": 95.0,
+            "conversion_pct": 80.0,
+            "conversion_from_activation_pct": 84.21
+          },
+          "EMEA": {
+            "exposed": 80,
+            "activated": 60,
+            "converted": 18,
+            "activation_pct": 75.0,
+            "conversion_pct": 22.5,
+            "conversion_from_activation_pct": 30.0
+          }
+        },
+        "standardized_conversion_pct": 51.25
+      }
+    },
+    "unit_trace": {
+      "unit_id": "A-APAC-00",
+      "exposure_id": "A-APAC-00-x",
+      "exposure_time": "2027-01-01T12:00:00Z",
+      "variant": "A",
+      "market": "APAC",
+      "deadline": "2027-01-02T12:00:00Z",
+      "activation_id": "A-APAC-00-a",
+      "crossover": true,
+      "activation_time": "2027-01-01T13:00:00Z",
+      "conversion_id": null,
+      "conversion_time": null,
+      "mature": true
+    }
+  },
+  "later_cutoff": {
+    "window": {
+      "start": "2027-01-01T00:00:00Z",
+      "end": "2027-01-02T00:00:00Z",
+      "as_of": "2027-01-05T00:00:00Z",
+      "attribution_hours": 24
+    },
+    "data_quality": {
+      "input_rows": 473,
+      "unavailable_rows": 0,
+      "conflicting_ids": 1,
+      "repeat_rows_collapsed": 1,
+      "eligible_units": 200,
+      "immature_units": 0,
+      "crossover_units": 1
+    },
+    "standardization_exposures_by_market": {
+      "APAC": 100,
+      "EMEA": 100
+    },
+    "variants": {
+      "A": {
+        "exposed": 100,
+        "activated": 88,
+        "converted": 64,
+        "activation_pct": 88.0,
+        "conversion_pct": 64.0,
+        "conversion_from_activation_pct": 72.73,
+        "markets": {
+          "APAC": {
+            "exposed": 80,
+            "activated": 73,
+            "converted": 60,
+            "activation_pct": 91.25,
+            "conversion_pct": 75.0,
+            "conversion_from_activation_pct": 82.19
+          },
+          "EMEA": {
+            "exposed": 20,
+            "activated": 15,
+            "converted": 4,
+            "activation_pct": 75.0,
+            "conversion_pct": 20.0,
+            "conversion_from_activation_pct": 26.67
+          }
+        },
+        "standardized_conversion_pct": 47.5
+      },
+      "B": {
+        "exposed": 100,
+        "activated": 79,
+        "converted": 36,
+        "activation_pct": 79.0,
+        "conversion_pct": 36.0,
+        "conversion_from_activation_pct": 45.57,
+        "markets": {
+          "APAC": {
+            "exposed": 20,
+            "activated": 19,
+            "converted": 16,
+            "activation_pct": 95.0,
+            "conversion_pct": 80.0,
+            "conversion_from_activation_pct": 84.21
+          },
+          "EMEA": {
+            "exposed": 80,
+            "activated": 60,
+            "converted": 20,
+            "activation_pct": 75.0,
+            "conversion_pct": 25.0,
+            "conversion_from_activation_pct": 33.33
+          }
+        },
+        "standardized_conversion_pct": 52.5
+      }
+    },
+    "unit_trace": {
+      "unit_id": "A-APAC-00",
+      "exposure_id": "A-APAC-00-x",
+      "exposure_time": "2027-01-01T12:00:00Z",
+      "variant": "A",
+      "market": "APAC",
+      "deadline": "2027-01-02T12:00:00Z",
+      "activation_id": "A-APAC-00-a",
+      "crossover": true,
+      "activation_time": "2027-01-01T13:00:00Z",
+      "conversion_id": "A-APAC-00-c",
+      "conversion_time": "2027-01-01T14:00:00Z",
+      "mature": true
+    }
+  }
+}
