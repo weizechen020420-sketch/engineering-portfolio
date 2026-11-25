@@ -1,0 +1,58 @@
+id,split,slice,queue,text
+V001,validation,direct,billing,Can you send the invoice from last month?
+V002,validation,direct,billing,My card declined at checkout.
+V003,validation,direct,account,The password reset link has expired.
+V004,validation,direct,account,I never received my verification code.
+V005,validation,direct,delivery,The courier says my order is still in transit.
+V006,validation,direct,delivery,Can I update the shipping address before dispatch?
+V007,validation,direct,returns,I ordered the wrong size and need a return label.
+V008,validation,direct,returns,How much time is left in my return window?
+V009,validation,direct,technical,The app crashes when I open the camera.
+V010,validation,direct,technical,API requests now give an error every time.
+V011,validation,cross_mention,delivery,Payment succeeded but the tracking link is frozen.
+V012,validation,cross_mention,account,The app has locked me out and my verification code no longer works.
+V013,validation,cross_mention,returns,The package arrived today; I need a return label to send back the blue pair.
+V014,validation,cross_mention,technical,I can log in but the app crashes while I upload a photo.
+V015,validation,ambiguous,review,I cannot sign in and the API call returns an error.
+V016,validation,ambiguous,review,The package was delivered but I was charged again. The courier also says a second shipment is coming.
+V017,validation,out_of_scope,review,Are you hiring student designers this year?
+V018,validation,out_of_scope,review,Can your company sponsor the local robotics team?
+V019,validation,out_of_scope,review,I found a mystery charge on my mobile phone plan with another provider.
+V020,validation,ambiguous,review,There is a problem with my account.
+T001,test,direct,billing,Please replace the old company address on the invoice.
+T002,test,direct,billing,The receipt shows the wrong tax total.
+T003,test,direct,billing,There is a duplicate charge after checkout.
+T004,test,direct,account,The verification code arrives after it stops working.
+T005,test,direct,account,I am locked out after changing phones.
+T006,test,direct,account,Where can I reset the password?
+T007,test,direct,delivery,Tracking has shown the parcel in transit since Tuesday.
+T008,test,direct,delivery,The courier marked the order delivered at the wrong door.
+T009,test,direct,delivery,I need to change the shipping address before it leaves.
+T010,test,direct,returns,I want to exchange the boots for a larger pair.
+T011,test,direct,returns,Could I get an RMA for these speakers?
+T012,test,direct,returns,The wrong size arrived. Please share the return label.
+T013,test,direct,technical,After yesterday's update the app freezes on opening.
+T014,test,direct,technical,Uploading a large file triggers a server error.
+T015,test,direct,technical,The screen remains a blank screen after I upload a file.
+T016,test,cross_mention,account,The app opens but 2FA and the verification code do not work.
+T017,test,cross_mention,delivery,I already have a receipt. The courier never delivered the parcel.
+T018,test,cross_mention,returns,There was no problem with payment. I just need the return label.
+T019,test,cross_mention,technical,My login works but the app crashes when the sync starts.
+T020,test,cross_mention,billing,I have the package. The invoice shows a duplicate charge.
+T021,test,ambiguous,review,Please help me with the account and the package.
+T022,test,ambiguous,review,The app gives an error on login.
+T023,test,ambiguous,review,Is my refund late because the parcel has not been delivered?
+T024,test,ambiguous,review,It still says pending and I do not know why.
+T025,test,out_of_scope,review,Can you introduce me to your public relations team?
+T026,test,out_of_scope,review,Do you offer a discount to piano teachers?
+T027,test,out_of_scope,review,I need a courier for a box I am sending to a friend.
+T028,test,out_of_scope,review,Where are the conference recordings?
+T029,test,paraphrase,account,I forgot the phrase I use to get into my profile.
+T030,test,paraphrase,delivery,My order was supposed to arrive yesterday and nothing turned up.
+T031,test,paraphrase,returns,Can I send back the sweater after trying it on?
+T032,test,paraphrase,technical,The page goes all white as soon as I open it.
+T033,test,paraphrase,billing,The total on the receipt is higher than what I agreed to.
+T034,test,out_of_scope,review,Can your accounts team pay the invoice for our conference venue?
+T035,test,cross_mention,returns,My replacement parcel has tracking now. Can I return the original item?
+T036,test,direct,account,My login stopped working after I changed the company email.
+T037,test,ambiguous,review,I need the invoice corrected and the return label sent again.
