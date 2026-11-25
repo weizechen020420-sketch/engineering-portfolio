@@ -1,0 +1,75 @@
+{
+  "decision": "hold",
+  "findings": [
+    "cross_mention exceeded the new-error budget."
+  ],
+  "cases": 68,
+  "groups": 37,
+  "cohort_sha256": "f626ff53ee55c8a918ee17aeba02689f7df0676229d26f04aee032dda519e79c",
+  "policy": {
+    "wrong_cost": 5,
+    "review_cost": 1,
+    "max_additional_reviews": 8,
+    "max_new_errors_per_slice": 1,
+    "min_slice_cases": 5
+  },
+  "baseline": {
+    "wrong_auto": 22,
+    "manual": 25,
+    "total_cost": 135
+  },
+  "candidate": {
+    "wrong_auto": 17,
+    "manual": 31,
+    "total_cost": 116
+  },
+  "paired_cost_delta": -19,
+  "group_bootstrap_mean_delta_95pct": [
+    -0.7971,
+    0.194
+  ],
+  "slices": {
+    "ambiguous": {
+      "cases": 6,
+      "new_wrong": [],
+      "removed_wrong": []
+    },
+    "cross_mention": {
+      "cases": 16,
+      "new_wrong": [
+        "test/late_delivery/03/1",
+        "test/late_delivery/03/2"
+      ],
+      "removed_wrong": [
+        "test/duplicate_charge/03/1",
+        "test/duplicate_charge/03/2"
+      ]
+    },
+    "far_oos": {
+      "cases": 4,
+      "new_wrong": [
+        "test/unsupported/11/1"
+      ],
+      "removed_wrong": [
+        "test/unsupported/10/1"
+      ]
+    },
+    "in_scope": {
+      "cases": 31,
+      "new_wrong": [],
+      "removed_wrong": [
+        "test/damaged_item/01/1",
+        "test/damaged_item/01/2",
+        "test/duplicate_charge/01/1",
+        "test/duplicate_charge/01/2"
+      ]
+    },
+    "near_oos": {
+      "cases": 11,
+      "new_wrong": [],
+      "removed_wrong": [
+        "test/unsupported/01/2"
+      ]
+    }
+  }
+}
