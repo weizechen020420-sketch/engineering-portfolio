@@ -1,0 +1,49 @@
+{
+  "generator": "controlled synthetic recordings",
+  "split": "stress",
+  "seed": 4113,
+  "samples": 6117,
+  "windows": 96,
+  "windows_per_scenario": 16,
+  "methods": {
+    "range_only": {
+      "true_positive": 16,
+      "false_positive": 0,
+      "true_negative": 16,
+      "false_negative": 64,
+      "precision": 1.0,
+      "recall": 0.2,
+      "detected_by_scenario": {
+        "clean": 0,
+        "missing_samples": 0,
+        "duplicate_samples": 0,
+        "irregular_timing": 0,
+        "clipping": 16,
+        "flatline": 0
+      }
+    },
+    "window_checks": {
+      "true_positive": 64,
+      "false_positive": 4,
+      "true_negative": 12,
+      "false_negative": 16,
+      "precision": 0.941,
+      "recall": 0.8,
+      "detected_by_scenario": {
+        "clean": 4,
+        "missing_samples": 16,
+        "duplicate_samples": 16,
+        "irregular_timing": 8,
+        "clipping": 16,
+        "flatline": 8
+      }
+    },
+    "matching_reason": {
+      "missing_samples": 16,
+      "duplicate_samples": 16,
+      "irregular_timing": 8,
+      "clipping": 16,
+      "flatline": 8
+    }
+  }
+}
