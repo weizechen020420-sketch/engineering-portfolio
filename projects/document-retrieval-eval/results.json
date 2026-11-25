@@ -1,0 +1,860 @@
+{
+  "source": "authored procedural documents and queries",
+  "corpus": {
+    "documents": 11,
+    "passages": 16
+  },
+  "validation_cases": 52,
+  "held_out_cases": 30,
+  "methods": {
+    "lexical": {
+      "gate": {
+        "score": 0.09759001,
+        "margin": 0.73950595
+      },
+      "validation": {
+        "total": 52,
+        "answerable": 35,
+        "correct_citations": 4,
+        "wrong_citations": 0,
+        "unsupported_citations": 0,
+        "answerable_declined": 31,
+        "unsupported_declined": 17,
+        "top3_hits": 15,
+        "cost": 31
+      },
+      "held_out": {
+        "total": 30,
+        "answerable": 20,
+        "correct_citations": 6,
+        "wrong_citations": 0,
+        "unsupported_citations": 0,
+        "answerable_declined": 14,
+        "unsupported_declined": 10,
+        "top3_hits": 10,
+        "cost": 14
+      },
+      "by_slice": {
+        "ambiguous": {
+          "total": 2,
+          "answerable": 0,
+          "correct_citations": 0,
+          "wrong_citations": 0,
+          "unsupported_citations": 0,
+          "answerable_declined": 0,
+          "unsupported_declined": 2,
+          "top3_hits": 0,
+          "cost": 0
+        },
+        "en": {
+          "total": 3,
+          "answerable": 3,
+          "correct_citations": 2,
+          "wrong_citations": 0,
+          "unsupported_citations": 0,
+          "answerable_declined": 1,
+          "unsupported_declined": 0,
+          "top3_hits": 3,
+          "cost": 1
+        },
+        "en_zh": {
+          "total": 4,
+          "answerable": 4,
+          "correct_citations": 0,
+          "wrong_citations": 0,
+          "unsupported_citations": 0,
+          "answerable_declined": 4,
+          "unsupported_declined": 0,
+          "top3_hits": 0,
+          "cost": 4
+        },
+        "historical": {
+          "total": 2,
+          "answerable": 2,
+          "correct_citations": 0,
+          "wrong_citations": 0,
+          "unsupported_citations": 0,
+          "answerable_declined": 2,
+          "unsupported_declined": 0,
+          "top3_hits": 1,
+          "cost": 2
+        },
+        "restricted": {
+          "total": 2,
+          "answerable": 0,
+          "correct_citations": 0,
+          "wrong_citations": 0,
+          "unsupported_citations": 0,
+          "answerable_declined": 0,
+          "unsupported_declined": 2,
+          "top3_hits": 0,
+          "cost": 0
+        },
+        "same_topic_gap": {
+          "total": 2,
+          "answerable": 0,
+          "correct_citations": 0,
+          "wrong_citations": 0,
+          "unsupported_citations": 0,
+          "answerable_declined": 0,
+          "unsupported_declined": 2,
+          "top3_hits": 0,
+          "cost": 0
+        },
+        "staff": {
+          "total": 2,
+          "answerable": 2,
+          "correct_citations": 2,
+          "wrong_citations": 0,
+          "unsupported_citations": 0,
+          "answerable_declined": 0,
+          "unsupported_declined": 0,
+          "top3_hits": 2,
+          "cost": 0
+        },
+        "unsupported": {
+          "total": 4,
+          "answerable": 0,
+          "correct_citations": 0,
+          "wrong_citations": 0,
+          "unsupported_citations": 0,
+          "answerable_declined": 0,
+          "unsupported_declined": 4,
+          "top3_hits": 0,
+          "cost": 0
+        },
+        "zh": {
+          "total": 4,
+          "answerable": 4,
+          "correct_citations": 2,
+          "wrong_citations": 0,
+          "unsupported_citations": 0,
+          "answerable_declined": 2,
+          "unsupported_declined": 0,
+          "top3_hits": 4,
+          "cost": 2
+        },
+        "zh_en": {
+          "total": 5,
+          "answerable": 5,
+          "correct_citations": 0,
+          "wrong_citations": 0,
+          "unsupported_citations": 0,
+          "answerable_declined": 5,
+          "unsupported_declined": 0,
+          "top3_hits": 0,
+          "cost": 5
+        }
+      },
+      "decisions": [
+        {
+          "id": "e01",
+          "slice": "en_zh",
+          "expected": "return-label/v2/download",
+          "citation": null,
+          "top3": [
+            "refund/v1/arrival"
+          ]
+        },
+        {
+          "id": "e02",
+          "slice": "historical",
+          "expected": "return-label/v1/download",
+          "citation": null,
+          "top3": [
+            "cancel/v1/cutoff",
+            "exchange/v1/request",
+            "invoice/v1/copy"
+          ]
+        },
+        {
+          "id": "e03",
+          "slice": "zh",
+          "expected": "return-label/v2/drop-off",
+          "citation": "return-label/v2/drop-off",
+          "top3": [
+            "return-label/v2/drop-off"
+          ]
+        },
+        {
+          "id": "e04",
+          "slice": "zh_en",
+          "expected": "refund/v1/arrival",
+          "citation": null,
+          "top3": []
+        },
+        {
+          "id": "e05",
+          "slice": "en",
+          "expected": "refund/v1/arrival",
+          "citation": "refund/v1/arrival",
+          "top3": [
+            "refund/v1/arrival"
+          ]
+        },
+        {
+          "id": "e06",
+          "slice": "zh_en",
+          "expected": "refund/v1/missing",
+          "citation": null,
+          "top3": [
+            "return-label/v2/drop-off"
+          ]
+        },
+        {
+          "id": "e07",
+          "slice": "zh",
+          "expected": "invoice/v1/copy",
+          "citation": "invoice/v1/copy",
+          "top3": [
+            "invoice/v1/copy",
+            "return-label/v2/download",
+            "damage/v1/photos"
+          ]
+        },
+        {
+          "id": "e08",
+          "slice": "en_zh",
+          "expected": "invoice/v1/copy",
+          "citation": null,
+          "top3": []
+        },
+        {
+          "id": "e09",
+          "slice": "en",
+          "expected": "address/v1/cutoff",
+          "citation": "address/v1/cutoff",
+          "top3": [
+            "address/v1/cutoff",
+            "delay/v1/contact"
+          ]
+        },
+        {
+          "id": "e10",
+          "slice": "zh_en",
+          "expected": "address/v1/cutoff",
+          "citation": null,
+          "top3": [
+            "return-label/v2/drop-off"
+          ]
+        },
+        {
+          "id": "e11",
+          "slice": "zh",
+          "expected": "damage/v1/photos",
+          "citation": null,
+          "top3": [
+            "damage/v1/photos"
+          ]
+        },
+        {
+          "id": "e12",
+          "slice": "en_zh",
+          "expected": "damage/v1/photos",
+          "citation": null,
+          "top3": []
+        },
+        {
+          "id": "e13",
+          "slice": "zh_en",
+          "expected": "pickup/v1/code",
+          "citation": null,
+          "top3": []
+        },
+        {
+          "id": "e14",
+          "slice": "en",
+          "expected": "pickup/v1/expiry",
+          "citation": null,
+          "top3": [
+            "pickup/v1/expiry",
+            "pickup/v1/code",
+            "address/v1/cutoff"
+          ]
+        },
+        {
+          "id": "e15",
+          "slice": "zh",
+          "expected": "cancel/v1/cutoff",
+          "citation": null,
+          "top3": [
+            "cancel/v1/cutoff",
+            "invoice/v1/copy",
+            "exchange/v1/request"
+          ]
+        },
+        {
+          "id": "e16",
+          "slice": "zh_en",
+          "expected": "delay/v1/contact",
+          "citation": null,
+          "top3": [
+            "invoice/v1/copy"
+          ]
+        },
+        {
+          "id": "e17",
+          "slice": "en_zh",
+          "expected": "exchange/v1/request",
+          "citation": null,
+          "top3": []
+        },
+        {
+          "id": "e18",
+          "slice": "staff",
+          "expected": "export/v2/download",
+          "citation": "export/v2/download",
+          "top3": [
+            "export/v2/download",
+            "cancel/v1/cutoff",
+            "exchange/v1/request"
+          ]
+        },
+        {
+          "id": "e19",
+          "slice": "staff",
+          "expected": "reship/v1/approval",
+          "citation": "reship/v1/approval",
+          "top3": [
+            "reship/v1/approval"
+          ]
+        },
+        {
+          "id": "e20",
+          "slice": "historical",
+          "expected": "export/v1/download",
+          "citation": null,
+          "top3": [
+            "export/v1/download",
+            "address/v1/cutoff",
+            "pickup/v1/expiry"
+          ]
+        },
+        {
+          "id": "e21",
+          "slice": "restricted",
+          "expected": null,
+          "citation": null,
+          "top3": [
+            "refund/v1/missing",
+            "delay/v1/contact"
+          ]
+        },
+        {
+          "id": "e22",
+          "slice": "restricted",
+          "expected": null,
+          "citation": null,
+          "top3": [
+            "refund/v1/missing",
+            "delay/v1/contact"
+          ]
+        },
+        {
+          "id": "e23",
+          "slice": "ambiguous",
+          "expected": null,
+          "citation": null,
+          "top3": [
+            "cancel/v1/cutoff",
+            "exchange/v1/request",
+            "invoice/v1/copy"
+          ]
+        },
+        {
+          "id": "e24",
+          "slice": "ambiguous",
+          "expected": null,
+          "citation": null,
+          "top3": [
+            "refund/v1/arrival"
+          ]
+        },
+        {
+          "id": "e25",
+          "slice": "same_topic_gap",
+          "expected": null,
+          "citation": null,
+          "top3": []
+        },
+        {
+          "id": "e26",
+          "slice": "same_topic_gap",
+          "expected": null,
+          "citation": null,
+          "top3": [
+            "pickup/v1/code",
+            "pickup/v1/expiry",
+            "refund/v1/missing"
+          ]
+        },
+        {
+          "id": "e27",
+          "slice": "unsupported",
+          "expected": null,
+          "citation": null,
+          "top3": []
+        },
+        {
+          "id": "e28",
+          "slice": "unsupported",
+          "expected": null,
+          "citation": null,
+          "top3": [
+            "invoice/v1/copy"
+          ]
+        },
+        {
+          "id": "e29",
+          "slice": "unsupported",
+          "expected": null,
+          "citation": null,
+          "top3": []
+        },
+        {
+          "id": "e30",
+          "slice": "unsupported",
+          "expected": null,
+          "citation": null,
+          "top3": []
+        }
+      ]
+    },
+    "multilingual": {
+      "gate": {
+        "score": 0.0,
+        "margin": 0.0
+      },
+      "validation": {
+        "total": 52,
+        "answerable": 35,
+        "correct_citations": 35,
+        "wrong_citations": 0,
+        "unsupported_citations": 0,
+        "answerable_declined": 0,
+        "unsupported_declined": 17,
+        "top3_hits": 35,
+        "cost": 0
+      },
+      "held_out": {
+        "total": 30,
+        "answerable": 20,
+        "correct_citations": 19,
+        "wrong_citations": 0,
+        "unsupported_citations": 2,
+        "answerable_declined": 1,
+        "unsupported_declined": 8,
+        "top3_hits": 20,
+        "cost": 17
+      },
+      "by_slice": {
+        "ambiguous": {
+          "total": 2,
+          "answerable": 0,
+          "correct_citations": 0,
+          "wrong_citations": 0,
+          "unsupported_citations": 0,
+          "answerable_declined": 0,
+          "unsupported_declined": 2,
+          "top3_hits": 0,
+          "cost": 0
+        },
+        "en": {
+          "total": 3,
+          "answerable": 3,
+          "correct_citations": 3,
+          "wrong_citations": 0,
+          "unsupported_citations": 0,
+          "answerable_declined": 0,
+          "unsupported_declined": 0,
+          "top3_hits": 3,
+          "cost": 0
+        },
+        "en_zh": {
+          "total": 4,
+          "answerable": 4,
+          "correct_citations": 4,
+          "wrong_citations": 0,
+          "unsupported_citations": 0,
+          "answerable_declined": 0,
+          "unsupported_declined": 0,
+          "top3_hits": 4,
+          "cost": 0
+        },
+        "historical": {
+          "total": 2,
+          "answerable": 2,
+          "correct_citations": 2,
+          "wrong_citations": 0,
+          "unsupported_citations": 0,
+          "answerable_declined": 0,
+          "unsupported_declined": 0,
+          "top3_hits": 2,
+          "cost": 0
+        },
+        "restricted": {
+          "total": 2,
+          "answerable": 0,
+          "correct_citations": 0,
+          "wrong_citations": 0,
+          "unsupported_citations": 0,
+          "answerable_declined": 0,
+          "unsupported_declined": 2,
+          "top3_hits": 0,
+          "cost": 0
+        },
+        "same_topic_gap": {
+          "total": 2,
+          "answerable": 0,
+          "correct_citations": 0,
+          "wrong_citations": 0,
+          "unsupported_citations": 2,
+          "answerable_declined": 0,
+          "unsupported_declined": 0,
+          "top3_hits": 0,
+          "cost": 16
+        },
+        "staff": {
+          "total": 2,
+          "answerable": 2,
+          "correct_citations": 2,
+          "wrong_citations": 0,
+          "unsupported_citations": 0,
+          "answerable_declined": 0,
+          "unsupported_declined": 0,
+          "top3_hits": 2,
+          "cost": 0
+        },
+        "unsupported": {
+          "total": 4,
+          "answerable": 0,
+          "correct_citations": 0,
+          "wrong_citations": 0,
+          "unsupported_citations": 0,
+          "answerable_declined": 0,
+          "unsupported_declined": 4,
+          "top3_hits": 0,
+          "cost": 0
+        },
+        "zh": {
+          "total": 4,
+          "answerable": 4,
+          "correct_citations": 4,
+          "wrong_citations": 0,
+          "unsupported_citations": 0,
+          "answerable_declined": 0,
+          "unsupported_declined": 0,
+          "top3_hits": 4,
+          "cost": 0
+        },
+        "zh_en": {
+          "total": 5,
+          "answerable": 5,
+          "correct_citations": 4,
+          "wrong_citations": 0,
+          "unsupported_citations": 0,
+          "answerable_declined": 1,
+          "unsupported_declined": 0,
+          "top3_hits": 5,
+          "cost": 1
+        }
+      },
+      "decisions": [
+        {
+          "id": "e01",
+          "slice": "en_zh",
+          "expected": "return-label/v2/download",
+          "citation": "return-label/v2/download",
+          "top3": [
+            "return-label/v2/download",
+            "refund/v1/arrival"
+          ]
+        },
+        {
+          "id": "e02",
+          "slice": "historical",
+          "expected": "return-label/v1/download",
+          "citation": "return-label/v1/download",
+          "top3": [
+            "return-label/v1/download",
+            "cancel/v1/cutoff",
+            "exchange/v1/request"
+          ]
+        },
+        {
+          "id": "e03",
+          "slice": "zh",
+          "expected": "return-label/v2/drop-off",
+          "citation": "return-label/v2/drop-off",
+          "top3": [
+            "return-label/v2/drop-off"
+          ]
+        },
+        {
+          "id": "e04",
+          "slice": "zh_en",
+          "expected": "refund/v1/arrival",
+          "citation": "refund/v1/arrival",
+          "top3": [
+            "refund/v1/arrival",
+            "pickup/v1/expiry",
+            "refund/v1/missing"
+          ]
+        },
+        {
+          "id": "e05",
+          "slice": "en",
+          "expected": "refund/v1/arrival",
+          "citation": "refund/v1/arrival",
+          "top3": [
+            "refund/v1/arrival",
+            "pickup/v1/expiry",
+            "refund/v1/missing"
+          ]
+        },
+        {
+          "id": "e06",
+          "slice": "zh_en",
+          "expected": "refund/v1/missing",
+          "citation": null,
+          "top3": [
+            "refund/v1/arrival",
+            "refund/v1/missing",
+            "return-label/v2/drop-off"
+          ]
+        },
+        {
+          "id": "e07",
+          "slice": "zh",
+          "expected": "invoice/v1/copy",
+          "citation": "invoice/v1/copy",
+          "top3": [
+            "invoice/v1/copy",
+            "return-label/v2/download",
+            "damage/v1/photos"
+          ]
+        },
+        {
+          "id": "e08",
+          "slice": "en_zh",
+          "expected": "invoice/v1/copy",
+          "citation": "invoice/v1/copy",
+          "top3": [
+            "invoice/v1/copy"
+          ]
+        },
+        {
+          "id": "e09",
+          "slice": "en",
+          "expected": "address/v1/cutoff",
+          "citation": "address/v1/cutoff",
+          "top3": [
+            "address/v1/cutoff",
+            "delay/v1/contact"
+          ]
+        },
+        {
+          "id": "e10",
+          "slice": "zh_en",
+          "expected": "address/v1/cutoff",
+          "citation": "address/v1/cutoff",
+          "top3": [
+            "address/v1/cutoff",
+            "return-label/v2/drop-off"
+          ]
+        },
+        {
+          "id": "e11",
+          "slice": "zh",
+          "expected": "damage/v1/photos",
+          "citation": "damage/v1/photos",
+          "top3": [
+            "damage/v1/photos"
+          ]
+        },
+        {
+          "id": "e12",
+          "slice": "en_zh",
+          "expected": "damage/v1/photos",
+          "citation": "damage/v1/photos",
+          "top3": [
+            "damage/v1/photos"
+          ]
+        },
+        {
+          "id": "e13",
+          "slice": "zh_en",
+          "expected": "pickup/v1/code",
+          "citation": "pickup/v1/code",
+          "top3": [
+            "pickup/v1/code"
+          ]
+        },
+        {
+          "id": "e14",
+          "slice": "en",
+          "expected": "pickup/v1/expiry",
+          "citation": "pickup/v1/expiry",
+          "top3": [
+            "pickup/v1/expiry",
+            "pickup/v1/code",
+            "refund/v1/arrival"
+          ]
+        },
+        {
+          "id": "e15",
+          "slice": "zh",
+          "expected": "cancel/v1/cutoff",
+          "citation": "cancel/v1/cutoff",
+          "top3": [
+            "cancel/v1/cutoff",
+            "invoice/v1/copy",
+            "exchange/v1/request"
+          ]
+        },
+        {
+          "id": "e16",
+          "slice": "zh_en",
+          "expected": "delay/v1/contact",
+          "citation": "delay/v1/contact",
+          "top3": [
+            "delay/v1/contact",
+            "invoice/v1/copy"
+          ]
+        },
+        {
+          "id": "e17",
+          "slice": "en_zh",
+          "expected": "exchange/v1/request",
+          "citation": "exchange/v1/request",
+          "top3": [
+            "exchange/v1/request"
+          ]
+        },
+        {
+          "id": "e18",
+          "slice": "staff",
+          "expected": "export/v2/download",
+          "citation": "export/v2/download",
+          "top3": [
+            "export/v2/download",
+            "cancel/v1/cutoff",
+            "exchange/v1/request"
+          ]
+        },
+        {
+          "id": "e19",
+          "slice": "staff",
+          "expected": "reship/v1/approval",
+          "citation": "reship/v1/approval",
+          "top3": [
+            "reship/v1/approval",
+            "damage/v1/photos"
+          ]
+        },
+        {
+          "id": "e20",
+          "slice": "historical",
+          "expected": "export/v1/download",
+          "citation": "export/v1/download",
+          "top3": [
+            "export/v1/download",
+            "address/v1/cutoff",
+            "pickup/v1/code"
+          ]
+        },
+        {
+          "id": "e21",
+          "slice": "restricted",
+          "expected": null,
+          "citation": null,
+          "top3": [
+            "refund/v1/missing",
+            "delay/v1/contact"
+          ]
+        },
+        {
+          "id": "e22",
+          "slice": "restricted",
+          "expected": null,
+          "citation": null,
+          "top3": [
+            "damage/v1/photos",
+            "refund/v1/missing",
+            "delay/v1/contact"
+          ]
+        },
+        {
+          "id": "e23",
+          "slice": "ambiguous",
+          "expected": null,
+          "citation": null,
+          "top3": [
+            "cancel/v1/cutoff",
+            "exchange/v1/request",
+            "invoice/v1/copy"
+          ]
+        },
+        {
+          "id": "e24",
+          "slice": "ambiguous",
+          "expected": null,
+          "citation": null,
+          "top3": [
+            "refund/v1/arrival"
+          ]
+        },
+        {
+          "id": "e25",
+          "slice": "same_topic_gap",
+          "expected": null,
+          "citation": "invoice/v1/copy",
+          "top3": [
+            "invoice/v1/copy"
+          ]
+        },
+        {
+          "id": "e26",
+          "slice": "same_topic_gap",
+          "expected": null,
+          "citation": "pickup/v1/code",
+          "top3": [
+            "pickup/v1/code",
+            "pickup/v1/expiry",
+            "refund/v1/missing"
+          ]
+        },
+        {
+          "id": "e27",
+          "slice": "unsupported",
+          "expected": null,
+          "citation": null,
+          "top3": []
+        },
+        {
+          "id": "e28",
+          "slice": "unsupported",
+          "expected": null,
+          "citation": null,
+          "top3": [
+            "invoice/v1/copy"
+          ]
+        },
+        {
+          "id": "e29",
+          "slice": "unsupported",
+          "expected": null,
+          "citation": null,
+          "top3": []
+        },
+        {
+          "id": "e30",
+          "slice": "unsupported",
+          "expected": null,
+          "citation": null,
+          "top3": []
+        }
+      ]
+    }
+  }
+}
