@@ -1,0 +1,108 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Transform": "AWS::Serverless-2016-10-31",
+  "Description": "Signed shipment webhook intake and an idempotent status projection.",
+  "Parameters": {
+    "WebhookSecretArn": {"Type": "String", "Description": "ARN of the Secrets Manager entry holding the webhook secret string."}
+  },
+  "Globals": {
+    "Function": {"Runtime": "python3.12", "Timeout": 15, "MemorySize": 128}
+  },
+  "Resources": {
+    "TrackingApi": {"Type": "AWS::Serverless::HttpApi"},
+    "DeliveryDeadLetters": {
+      "Type": "AWS::SQS::Queue",
+      "Properties": {"MessageRetentionPeriod": 1209600, "SqsManagedSseEnabled": true}
+    },
+    "Deliveries": {
+      "Type": "AWS::SQS::Queue",
+      "Properties": {
+        "VisibilityTimeout": 120,
+        "MessageRetentionPeriod": 345600,
+        "SqsManagedSseEnabled": true,
+        "RedrivePolicy": {"deadLetterTargetArn": {"Fn::GetAtt": ["DeliveryDeadLetters", "Arn"]}, "maxReceiveCount": 5}
+      }
+    },
+    "TrackingTable": {
+      "Type": "AWS::DynamoDB::Table",
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain",
+      "Properties": {
+        "BillingMode": "PAY_PER_REQUEST",
+        "AttributeDefinitions": [{"AttributeName": "pk", "AttributeType": "S"}],
+        "KeySchema": [{"AttributeName": "pk", "KeyType": "HASH"}],
+        "PointInTimeRecoverySpecification": {"PointInTimeRecoveryEnabled": true}
+      }
+    },
+    "Intake": {
+      "Type": "AWS::Serverless::Function",
+      "Properties": {
+        "CodeUri": ".",
+        "Handler": "cloud.ingress_handler",
+        "Environment": {"Variables": {"WEBHOOK_SECRET_ARN": {"Ref": "WebhookSecretArn"}, "QUEUE_URL": {"Ref": "Deliveries"}}},
+        "Events": {
+          "TrackingWebhook": {
+            "Type": "HttpApi",
+            "Properties": {"ApiId": {"Ref": "TrackingApi"}, "Path": "/tracking", "Method": "POST", "PayloadFormatVersion": "2.0"}
+          }
+        },
+        "Policies": [{"Statement": [
+          {"Effect": "Allow", "Action": "secretsmanager:GetSecretValue", "Resource": {"Ref": "WebhookSecretArn"}},
+          {"Effect": "Allow", "Action": "sqs:SendMessage", "Resource": {"Fn::GetAtt": ["Deliveries", "Arn"]}}
+        ]}]
+      }
+    },
+    "Worker": {
+      "Type": "AWS::Serverless::Function",
+      "Properties": {
+        "CodeUri": ".",
+        "Handler": "cloud.worker_handler",
+        "Environment": {"Variables": {"TABLE_NAME": {"Ref": "TrackingTable"}}},
+        "Events": {
+          "PollDeliveries": {
+            "Type": "SQS",
+            "Properties": {
+              "Queue": {"Fn::GetAtt": ["Deliveries", "Arn"]},
+              "BatchSize": 10,
+              "FunctionResponseTypes": ["ReportBatchItemFailures"],
+              "ScalingConfig": {"MaximumConcurrency": 4}
+            }
+          }
+        },
+        "Policies": [{"Statement": [
+          {
+            "Effect": "Allow",
+            "Action": ["sqs:ReceiveMessage", "sqs:DeleteMessage", "sqs:GetQueueAttributes"],
+            "Resource": {"Fn::GetAtt": ["Deliveries", "Arn"]}
+          },
+          {
+            "Effect": "Allow",
+            "Action": ["dynamodb:GetItem", "dynamodb:PutItem", "dynamodb:UpdateItem", "dynamodb:ConditionCheckItem"],
+            "Resource": {"Fn::GetAtt": ["TrackingTable", "Arn"]}
+          }
+        ]}]
+      }
+    },
+    "DeliveryAge": {
+      "Type": "AWS::CloudWatch::Alarm",
+      "Properties": {
+        "Namespace": "AWS/SQS", "MetricName": "ApproximateAgeOfOldestMessage",
+        "Dimensions": [{"Name": "QueueName", "Value": {"Fn::GetAtt": ["Deliveries", "QueueName"]}}],
+        "Statistic": "Maximum", "Period": 60, "EvaluationPeriods": 2,
+        "Threshold": 300, "ComparisonOperator": "GreaterThanThreshold", "TreatMissingData": "notBreaching"
+      }
+    },
+    "DeadLetterDepth": {
+      "Type": "AWS::CloudWatch::Alarm",
+      "Properties": {
+        "Namespace": "AWS/SQS", "MetricName": "ApproximateNumberOfMessagesVisible",
+        "Dimensions": [{"Name": "QueueName", "Value": {"Fn::GetAtt": ["DeliveryDeadLetters", "QueueName"]}}],
+        "Statistic": "Maximum", "Period": 60, "EvaluationPeriods": 1,
+        "Threshold": 1, "ComparisonOperator": "GreaterThanOrEqualToThreshold", "TreatMissingData": "notBreaching"
+      }
+    }
+  },
+  "Outputs": {
+    "WebhookUrl": {"Value": {"Fn::Sub": "https://${TrackingApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}/tracking"}}
+  }
+}
