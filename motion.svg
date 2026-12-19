@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="360" viewBox="0 0 1120 360" role="img" aria-labelledby="title desc">
+<title id="title">Motion Relay · 705 held-out decisions · Simulated 20 s outage</title>
+<desc id="desc">16 people  ·  10 batches  ·  One outage per batch. Deliveries within 5 seconds, FIFO versus review first. Review requests 189 to 225 (+36). Correct auto-labels 182 to 171 (-11).</desc>
+<rect width="1120" height="360" fill="#fbf8ef" rx="18"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<path d="M38 38h11l7-12 9 22 7-13 5 3h11" fill="none" stroke="#ff892e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="104" y="44" text-anchor="start" font-size="19" font-weight="700" fill="#00675f">MOTION RELAY</text>
+<text x="278" y="44" text-anchor="start" font-size="19" font-weight="400" fill="#43616a">WRIST ACTIVITY</text>
+<text x="1082" y="44" text-anchor="end" font-size="20" font-weight="400" fill="#43616a">16 people  ·  10 batches  ·  One outage per batch</text>
+<text x="38" y="98" text-anchor="start" font-size="38" font-weight="700" fill="#103741">705 held-out decisions · Simulated 20 s outage</text>
+<path d="M38 121H1082 M38 251H1082" stroke="#dce4de" stroke-width="2"/>
+<text x="38" y="157" text-anchor="start" font-size="18" font-weight="700" fill="#43616a">DELIVERED WITHIN 5 S</text>
+<text x="480" y="157" text-anchor="middle" font-size="18" font-weight="700" fill="#43616a">FIFO</text>
+<text x="745" y="157" text-anchor="middle" font-size="18" font-weight="700" fill="#43616a">REVIEW FIRST</text>
+<text x="1000" y="157" text-anchor="middle" font-size="18" font-weight="700" fill="#43616a">CHANGE</text>
+<text x="38" y="218" text-anchor="start" font-size="29" font-weight="700" fill="#103741">Review requests</text>
+<text x="480" y="218" text-anchor="middle" font-size="43" font-weight="700" fill="#43616a">189</text>
+<rect x="384" y="228" width="192.00" height="7" rx="3.5" fill="#dce4de"/>
+<rect x="384" y="228" width="161.28" height="7" rx="3.5" fill="#43616a"/>
+<text x="745" y="218" text-anchor="middle" font-size="43" font-weight="700" fill="#00675f">225</text>
+<rect x="649" y="228" width="192.00" height="7" rx="3.5" fill="#dce4de"/>
+<rect x="649" y="228" width="192.00" height="7" rx="3.5" fill="#00675f"/>
+<path d="M599 204h27m-9 -9 9 9-9 9" stroke="#43616a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="925" y="174" width="150" height="62" rx="10" fill="#00675f"/>
+<text x="1000" y="218" text-anchor="middle" font-size="39" font-weight="700" fill="#fbf8ef">+36</text>
+<text x="38" y="306" text-anchor="start" font-size="29" font-weight="700" fill="#103741">Correct auto-labels</text>
+<text x="480" y="306" text-anchor="middle" font-size="43" font-weight="700" fill="#43616a">182</text>
+<rect x="384" y="316" width="192.00" height="7" rx="3.5" fill="#dce4de"/>
+<rect x="384" y="316" width="155.31" height="7" rx="3.5" fill="#43616a"/>
+<text x="745" y="306" text-anchor="middle" font-size="43" font-weight="700" fill="#00675f">171</text>
+<rect x="649" y="316" width="192.00" height="7" rx="3.5" fill="#dce4de"/>
+<rect x="649" y="316" width="145.92" height="7" rx="3.5" fill="#00675f"/>
+<path d="M599 292h27m-9 -9 9 9-9 9" stroke="#43616a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="925" y="262" width="150" height="62" rx="10" fill="#ff892e"/>
+<text x="1000" y="306" text-anchor="middle" font-size="39" font-weight="700" fill="#103741">−11</text>
+</g></svg>

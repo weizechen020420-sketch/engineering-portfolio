@@ -1,6 +1,21 @@
-# Software reliability, AI systems and international products
+# Connected devices, applied AI and software reliability
 
-Start with a failure you can reproduce. Each of the following projects runs locally with the Python or Node.js standard library, includes synthetic data, and has a live browser demo. They were developed with AI assistance.
+[**Engineering path**](PATH.md) · [**Motion lab**](https://weizechen020420-sketch.github.io/motion-relay/) · [**Neural model and release review**](https://weizechen020420-sketch.github.io/motion-relay/review.html) · [**Source and tests**](https://github.com/weizechen020420-sketch/motion-relay) · [**中文导读**](PATH.md#中文导读)
+
+## From wrist signal to delivered decision
+
+What happens if an activity classifier is right and its message arrives too late? [Motion Relay](https://github.com/weizechen020420-sketch/motion-relay) connects electronic measurement, biomedical signal analysis, machine learning and network reliability in one reproducible case study.
+
+[![705 held-out decisions meet a simulated outage. Review priority sends 36 more requests on time but costs 11 timely correct labels.](motion.svg)](https://weizechen020420-sketch.github.io/motion-relay/#delivery)
+
+| Investigation | Evidence |
+| --- | --- |
+| [Signal quality](https://weizechen020420-sketch.github.io/motion-relay/#signal) | Compare a synthetic swing, still input and clipped signal. Then inspect the [C99 memory budget](https://github.com/weizechen020420-sketch/motion-relay/blob/main/EDGE.md). |
+| [Unseen participants](https://weizechen020420-sketch.github.io/motion-relay/#model) | Compare 499 and 552 correct predictions across 705 trials. [Review the gains and 20 regressions](https://github.com/weizechen020420-sketch/motion-relay/blob/main/CADENCE.md). |
+| [Delivery policy](https://weizechen020420-sketch.github.io/motion-relay/#network) | Follow two messages before and after reprioritization. [Verify retry behavior with SQLite](https://github.com/weizechen020420-sketch/motion-relay/blob/main/RECEIVER.md). |
+| [System outcome](https://weizechen020420-sketch.github.io/motion-relay/#delivery) | Read a [decision note for the next shift](PATH.md#an-asynchronous-decision-note) and reproduce the figure. |
+
+The studies below explore related failures in international products, cloud services and data systems. The projects use AI assistance, cited public datasets and authored examples.
 
 ## A regional service incident
 
@@ -17,7 +32,7 @@ In [Service Atlas](https://weizechen020420-sketch.github.io/service-atlas/), com
 | How expensive is a faster inbox? | Compare [three indexes on 12,000 tickets](https://github.com/weizechen020420-sketch/syncclinic/blob/main/INDEXING.md). Verify identical results before looking at read work, insert overhead and allocated space. | [Query plans and independent result checks](https://github.com/weizechen020420-sketch/syncclinic/blob/main/plan.py) |
 | Does a valid translation still fit? | [Repair missing variables](https://weizechen020420-sketch.github.io/localeproof/) and [compare four locales](https://weizechen020420-sketch.github.io/localeproof/preview.html). Check both the clipped text count and the added height required to wrap it. | [Shared validation rules](https://github.com/weizechen020420-sketch/localeproof/blob/main/localeproof.js) · [Browser measurements](https://github.com/weizechen020420-sketch/localeproof/blob/main/preview.html) |
 
-## Reproduce the three new projects
+## Reproduce the three service and localization projects
 
 Put trusted copies of [SyncClinic](https://github.com/weizechen020420-sketch/syncclinic), [Service Atlas](https://github.com/weizechen020420-sketch/service-atlas) and [LocaleProof](https://github.com/weizechen020420-sketch/localeproof) alongside this repository. The [verification script](verify_labs.py) executes those projects locally. Use Python 3.9+ and Node.js 20+ on macOS or Linux. Both cloned folders and GitHub ZIP folders ending in `-main` are supported.
 
@@ -25,7 +40,7 @@ Put trusted copies of [SyncClinic](https://github.com/weizechen020420-sketch/syn
 python3 -B verify_labs.py
 ```
 
-The [saved run](lab-results.json) contains 36 SyncClinic tests, 16 Service Atlas tests and 22 LocaleProof tests. The verifier also checks the recovery snapshot, twelve ordered query results, 120 dashboard states and the chart above. These extra checks are separate from the **74 tests**. Actual text clipping varies by browser and font. Use the live layout review for that measurement.
+The [saved run](lab-results.json) contains 36 SyncClinic tests, 16 Service Atlas tests and 22 LocaleProof tests. The verifier also checks the recovery snapshot, twelve ordered query results, 120 dashboard states and the regional service chart. These extra checks are separate from the **74 tests**. Actual text clipping varies by browser and font. Use the live layout review for that measurement.
 
 **中文导读**　先选 [接口故障](https://weizechen020420-sketch.github.io/syncclinic/#restart-3)，观察接口成功时为什么只有三条记录入库。再看 [亚太故障](https://weizechen020420-sketch.github.io/service-atlas/) 的全球和分区差异。最后把 [模拟订阅界面](https://weizechen020420-sketch.github.io/localeproof/preview.html) 切到不同语言，比较改版前后的文字截断情况。
 
