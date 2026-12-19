@@ -1,10 +1,41 @@
-# AI evaluation, software reliability and product analytics
+# Software reliability, AI systems and international products
+
+Start with a failure you can reproduce. Each of the following projects runs locally with the Python or Node.js standard library, includes synthetic data, and has a live browser demo. They were developed with AI assistance.
+
+## A regional service incident
+
+[![Global on-time service is just over 99%, but none of the three Asia-Pacific policies clear both goals.](regions.svg)](https://weizechen020420-sketch.github.io/service-atlas/)
+
+In [Service Atlas](https://weizechen020420-sketch.github.io/service-atlas/), compare **Global** and **APAC** at 09:40 UTC. The global average conceals a regional failure. A backup model restores the on-time rate, while the proportion of valid answers falls below 99.5%. Try the extra check, inspect estimated spend and export a handoff for the next shift. The estimates use assumed rates.
+
+## Four more investigations
+
+| Question | Experiment | Implementation |
+| --- | --- | --- |
+| Is an HTTP 200 enough to advance a cursor? | [Interrupt page two](https://weizechen020420-sketch.github.io/syncclinic/#restart-3). The transaction rolls back. The next worker still needs page two. | [HTTP client and SQLite transactions](https://github.com/weizechen020420-sketch/syncclinic/blob/main/replicator.py) |
+| Can an import recover after the API points to an earlier page? | [Stop at three tickets](https://weizechen020420-sketch.github.io/syncclinic/#cycle-2) and click **Show recovery**. Only two additional requests are needed for nine complete records. | [Recovery data](https://github.com/weizechen020420-sketch/syncclinic/blob/main/repair.json) · [Audit queries](https://github.com/weizechen020420-sketch/syncclinic/blob/main/audit.sql) |
+| How expensive is a faster inbox? | Compare [three indexes on 12,000 tickets](https://github.com/weizechen020420-sketch/syncclinic/blob/main/INDEXING.md). Verify identical results before looking at read work, insert overhead and allocated space. | [Query plans and independent result checks](https://github.com/weizechen020420-sketch/syncclinic/blob/main/plan.py) |
+| Does a valid translation still fit? | [Repair missing variables](https://weizechen020420-sketch.github.io/localeproof/) and [compare four locales](https://weizechen020420-sketch.github.io/localeproof/preview.html). Check both the clipped text count and the added height required to wrap it. | [Shared validation rules](https://github.com/weizechen020420-sketch/localeproof/blob/main/localeproof.js) · [Browser measurements](https://github.com/weizechen020420-sketch/localeproof/blob/main/preview.html) |
+
+## Reproduce the three new projects
+
+Put trusted copies of [SyncClinic](https://github.com/weizechen020420-sketch/syncclinic), [Service Atlas](https://github.com/weizechen020420-sketch/service-atlas) and [LocaleProof](https://github.com/weizechen020420-sketch/localeproof) alongside this repository. The [verification script](verify_labs.py) executes those projects locally. Use Python 3.9+ and Node.js 20+ on macOS or Linux. Both cloned folders and GitHub ZIP folders ending in `-main` are supported.
+
+```sh
+python3 -B verify_labs.py
+```
+
+The [saved run](lab-results.json) contains 36 SyncClinic tests, 16 Service Atlas tests and 22 LocaleProof tests. The verifier also checks the recovery snapshot, twelve ordered query results, 120 dashboard states and the chart above. These extra checks are separate from the **74 tests**. Actual text clipping varies by browser and font. Use the live layout review for that measurement.
+
+**中文导读**　先选 [接口故障](https://weizechen020420-sketch.github.io/syncclinic/#restart-3)，观察接口成功时为什么只有三条记录入库。再看 [亚太故障](https://weizechen020420-sketch.github.io/service-atlas/) 的全球和分区差异。最后把 [模拟订阅界面](https://weizechen020420-sketch.github.io/localeproof/preview.html) 切到不同语言，比较改版前后的文字截断情况。
+
+## Bilingual search and product analytics
 
 **A search change passed all 30 development cases. Should it ship?** One new English query asked which invoice currencies were supported. The top article explained where to click. In Chinese, the same system declined to answer. [Inspect both results and the original article](https://weizechen020420-sketch.github.io/scopebench/review.html#H23).
 
 [![The candidate improves on known queries but loses a new one and fails two challenge pairs. Hold the change.](release.svg)](https://weizechen020420-sketch.github.io/scopebench/review.html#H23)
 
-## Three ways to review the work
+### Three ways to review the work
 
 | Start with a question | Evidence | How to check it |
 | --- | --- | --- |
@@ -35,7 +66,7 @@ These experiments use synthetic or authored examples. The telemetry project belo
 
 **中文导读**　先看 [E14 左耳](https://weizechen020420-sketch.github.io/wearcheck/) 的电流与运输模式退出时间。再看「AI 报告核验」里的 E04 右耳，报告错把失败写成通过。切到「复测安排」，锁定新增故障耳，观察 60 分钟内的工单怎样变化。
 
-## Reproduce the results
+## Reproduce the original eight-project suite
 
 Download trusted source trees as siblings in one directory. The [offline verifier](verify_suite.py) accepts clone names or GitHub ZIP folders ending in `-main`. Use Python 3.10+ with SQLite 3.33+.
 
@@ -49,7 +80,7 @@ Download trusted source trees as siblings in one directory. The [offline verifie
 | [Device Evidence Lab](https://github.com/weizechen020420-sketch/device-evidence-lab) | 90 | 4 |
 | [Engineering Portfolio](#projects-in-this-repository) | 134 | 14 |
 | [Tooltrace](https://github.com/weizechen020420-sketch/tooltrace) · existing dependency for the joint release example | 48 | 3 |
-| **Full suite** | **621** | **54** |
+| **Original suite** | **621** | **54** |
 
 From this repository, run the first command for the full suite. The other commands separately verify the two charts against the exported cases and device pairs. Adjust the report paths for extracted ZIP folders.
 

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="436" viewBox="0 0 1000 436" role="img" aria-labelledby="title desc">
+<title id="title">Service Atlas regional reliability and reply validity</title>
+<desc id="desc">09:25–09:40 UTC. Global Primary 99.037% on time, 99.904% valid. APAC Primary 93.057% on time, 99.927% valid. APAC Fallback 99.404% on time, 99.127% valid. APAC Checked 98.570% on time, 99.879% valid.</desc>
+<rect width="1000" height="436" rx="18" fill="#10243e"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="30" y="43" font-size="31" fill="#f3f8ff" font-weight="700" text-anchor="start">One incident, four views</text>
+<text x="30" y="74" font-size="18" fill="#b9cce3" font-weight="400" text-anchor="start">Synthetic AI requests   /   09:25–09:40 UTC</text>
+<text x="965" y="43" font-size="16" fill="#79ebc8" font-weight="700" text-anchor="end">SERVICE ATLAS</text>
+<text x="965" y="74" font-size="17" fill="#b9cce3" font-weight="400" text-anchor="end">Vertical ticks mark each target</text>
+<path d="M30 92H970 M30 143H970 M30 201H970 M30 259H970 M30 317H970 M30 375H970" stroke="#38516e"/>
+<text x="30" y="124" font-size="17" fill="#b9cce3" font-weight="700" text-anchor="start">Region</text>
+<text x="120" y="124" font-size="17" fill="#b9cce3" font-weight="700" text-anchor="start">Policy</text>
+<text x="256" y="124" font-size="18" fill="#b9cce3" font-weight="700" text-anchor="start">On time  ≥ 99%</text>
+<text x="571" y="124" font-size="18" fill="#b9cce3" font-weight="700" text-anchor="start">Valid among timely  ≥ 99.5%</text>
+<text x="909" y="124" font-size="17" fill="#b9cce3" font-weight="700" text-anchor="middle">Both met?</text>
+<text x="30" y="179" font-size="19" fill="#f3f8ff" font-weight="700" text-anchor="start">Global</text>
+<text x="120" y="179" font-size="19" fill="#b9cce3" font-weight="400" text-anchor="start">Primary</text>
+<path d="M256 172H419" stroke="#4a6583" stroke-width="5" stroke-linecap="round"/>
+<path d="M398.62 158v28" stroke="#d5e2f4" stroke-width="2"/>
+<circle cx="399.38" cy="172" r="7" fill="#79ebc8" stroke="#10243e" stroke-width="2"/>
+<text x="536" y="179" font-size="20" fill="#79ebc8" font-weight="700" text-anchor="end">99.037%</text>
+<path d="M571 172H715" stroke="#4a6583" stroke-width="5" stroke-linecap="round"/>
+<path d="M643.00 158v28" stroke="#d5e2f4" stroke-width="2"/>
+<circle cx="701.14" cy="172" r="7" fill="#79ebc8" stroke="#10243e" stroke-width="2"/>
+<text x="833" y="179" font-size="20" fill="#79ebc8" font-weight="700" text-anchor="end">99.904%</text>
+<rect x="868" y="155" width="82" height="34" rx="8" fill="#79ebc8"/>
+<text x="909" y="178" font-size="17" fill="#13273d" font-weight="700" text-anchor="middle">YES</text>
+<text x="30" y="237" font-size="19" fill="#f3f8ff" font-weight="700" text-anchor="start">APAC</text>
+<text x="120" y="237" font-size="19" fill="#b9cce3" font-weight="400" text-anchor="start">Primary</text>
+<path d="M256 230H419" stroke="#4a6583" stroke-width="5" stroke-linecap="round"/>
+<path d="M398.62 216v28" stroke="#d5e2f4" stroke-width="2"/>
+<circle cx="277.53" cy="230" r="7" fill="#ffad7e" stroke="#10243e" stroke-width="2"/>
+<text x="536" y="237" font-size="20" fill="#ffad7e" font-weight="700" text-anchor="end">93.057%</text>
+<path d="M571 230H715" stroke="#4a6583" stroke-width="5" stroke-linecap="round"/>
+<path d="M643.00 216v28" stroke="#d5e2f4" stroke-width="2"/>
+<circle cx="704.47" cy="230" r="7" fill="#79ebc8" stroke="#10243e" stroke-width="2"/>
+<text x="833" y="237" font-size="20" fill="#79ebc8" font-weight="700" text-anchor="end">99.927%</text>
+<rect x="868" y="213" width="82" height="34" rx="8" fill="#ffad7e"/>
+<text x="909" y="236" font-size="17" fill="#13273d" font-weight="700" text-anchor="middle">NO</text>
+<text x="30" y="295" font-size="19" fill="#f3f8ff" font-weight="700" text-anchor="start">APAC</text>
+<text x="120" y="295" font-size="19" fill="#b9cce3" font-weight="400" text-anchor="start">Fallback</text>
+<path d="M256 288H419" stroke="#4a6583" stroke-width="5" stroke-linecap="round"/>
+<path d="M398.62 274v28" stroke="#d5e2f4" stroke-width="2"/>
+<circle cx="406.86" cy="288" r="7" fill="#79ebc8" stroke="#10243e" stroke-width="2"/>
+<text x="536" y="295" font-size="20" fill="#79ebc8" font-weight="700" text-anchor="end">99.404%</text>
+<path d="M571 288H715" stroke="#4a6583" stroke-width="5" stroke-linecap="round"/>
+<path d="M643.00 274v28" stroke="#d5e2f4" stroke-width="2"/>
+<circle cx="589.27" cy="288" r="7" fill="#ffad7e" stroke="#10243e" stroke-width="2"/>
+<text x="833" y="295" font-size="20" fill="#ffad7e" font-weight="700" text-anchor="end">99.127%</text>
+<rect x="868" y="271" width="82" height="34" rx="8" fill="#ffad7e"/>
+<text x="909" y="294" font-size="17" fill="#13273d" font-weight="700" text-anchor="middle">NO</text>
+<text x="30" y="353" font-size="19" fill="#f3f8ff" font-weight="700" text-anchor="start">APAC</text>
+<text x="120" y="353" font-size="19" fill="#b9cce3" font-weight="400" text-anchor="start">Checked</text>
+<path d="M256 346H419" stroke="#4a6583" stroke-width="5" stroke-linecap="round"/>
+<path d="M398.62 332v28" stroke="#d5e2f4" stroke-width="2"/>
+<circle cx="389.87" cy="346" r="7" fill="#ffad7e" stroke="#10243e" stroke-width="2"/>
+<text x="536" y="353" font-size="20" fill="#ffad7e" font-weight="700" text-anchor="end">98.570%</text>
+<path d="M571 346H715" stroke="#4a6583" stroke-width="5" stroke-linecap="round"/>
+<path d="M643.00 332v28" stroke="#d5e2f4" stroke-width="2"/>
+<circle cx="697.60" cy="346" r="7" fill="#79ebc8" stroke="#10243e" stroke-width="2"/>
+<text x="833" y="353" font-size="20" fill="#79ebc8" font-weight="700" text-anchor="end">99.879%</text>
+<rect x="868" y="329" width="82" height="34" rx="8" fill="#ffad7e"/>
+<text x="909" y="352" font-size="17" fill="#13273d" font-weight="700" text-anchor="middle">NO</text>
+<text x="30" y="411" font-size="16" fill="#b9cce3" font-weight="400" text-anchor="start">Dot scales</text>
+<text x="256" y="411" font-size="16" fill="#b9cce3" font-weight="400" text-anchor="start">92%</text>
+<text x="419" y="411" font-size="16" fill="#b9cce3" font-weight="400" text-anchor="end">100%</text>
+<text x="571" y="411" font-size="16" fill="#b9cce3" font-weight="400" text-anchor="start">99%</text>
+<text x="715" y="411" font-size="16" fill="#b9cce3" font-weight="400" text-anchor="end">100%</text>
+</g>
+</svg>
