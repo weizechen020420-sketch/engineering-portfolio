@@ -17,15 +17,18 @@ from tempfile import TemporaryDirectory
 # Minimum discovery counts. WearCheck is included only on explicit request.
 MIN_TESTS = {
     "engineering-portfolio": 134, "device-evidence-lab": 90, "ai-release-eval": 68,
-    "packetledger": 58, "scopebench": 51, "tooltrace": 48, "liftcheck": 62,
+    "packetledger": 58, "scopebench": 87, "tooltrace": 48, "liftcheck": 75,
     "wearcheck": 61,
 }
 DEFAULT_PROJECTS = tuple(name for name in MIN_TESTS if name != "wearcheck")
 WEARCHECK_FILES = ("bench.csv", "claims.jsonl", "report.json", "index.html")
+SCOPE_REVIEW_FILES = ("review.json", "review.html", "DECISION.md")
+MIX_FILES = ("mix.json", "BRIEF.md")
 EVIDENCE = {
     "packetledger": ("samples.jsonl", "index.html", "coverage.svg",
                      "probes.csv", "clocks.html", "grid-report.html"),
-    "scopebench": ("results.json", "index.html", "counterfactual.html"),
+    "scopebench": ("results.json", "index.html", "counterfactual.html",
+                   *SCOPE_REVIEW_FILES, "ai_scores.json"),
     "tooltrace": ("report.json", "index.html", "overview.svg"),
     "liftcheck": ("early.csv", "knowledge.csv", "skew.csv", "metrics.csv",
                   "report.json", "early.svg", "index.html", "review.json", "release.html",
@@ -137,6 +140,12 @@ def verify(project, strict_bytes=False):
             execute(project, "scopebench.py", "--out", out, "--strict", expected=1)
             (out / "counterfactual.html").write_bytes(
                 execute(project, "counterfactual.py", "--html").stdout)
+            # Review exports require a new directory. Check promotion separately.
+            execute(project, "review.py", "--out", out / "review")
+            for relative in SCOPE_REVIEW_FILES:
+                shutil.move(out / "review" / relative, out / relative)
+            execute(project, "review.py", "--gate", expected=1)
+            (out / "ai_scores.json").write_bytes(execute(project, "model_eval.py").stdout)
         elif name == "tooltrace":
             execute(project, "tooltrace.py", "traces.jsonl", "--policy", "policy.json",
                     "--baseline", "baseline.jsonl", "--json", out / "report.json",
@@ -160,6 +169,13 @@ def verify(project, strict_bytes=False):
             else:
                 match(project, relative, rebuilt)
         files = len(EVIDENCE[name])
+        if name == "liftcheck":
+            # The mix CLI rebuilds both outputs and requires byte equality.
+            for relative in MIX_FILES:
+                if not (project / relative).is_file():
+                    raise ValueError(f"Missing {name}/{relative}")
+            execute(project, "mix.py", "--check")
+            files += len(MIX_FILES)
     return {"tests": count_tests(result.stderr, MIN_TESTS[name]), "matched_files": files,
             "numeric_matches": numeric_matches}
 

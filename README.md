@@ -1,23 +1,39 @@
-# Device QA, AI evaluation and product analytics
+# AI evaluation, software reliability and product analytics
+
+**A search change passed all 30 development cases. Should it ship?** One new English query asked which invoice currencies were supported. The top article explained where to click. In Chinese, the same system declined to answer. [Inspect both results and the original article](https://weizechen020420-sketch.github.io/scopebench/review.html#H23).
+
+[![The candidate improves on known queries but loses a new one and fails two challenge pairs. Hold the change.](release.svg)](https://weizechen020420-sketch.github.io/scopebench/review.html#H23)
+
+## Three ways to review the work
+
+| Start with a question | Evidence | How to check it |
+| --- | --- | --- |
+| **AI evaluation** · Can a search policy decline unsupported requests? | [ScopeBench release review](https://github.com/weizechen020420-sketch/scopebench/pull/1) · [AI selections](https://github.com/weizechen020420-sketch/scopebench/blob/main/AI_REVIEW.md) | Compare [a fix](https://weizechen020420-sketch.github.io/scopebench/review.html#Q12) with [a regression](https://weizechen020420-sketch.github.io/scopebench/review.html#H23). Change one language’s selection and re-score it. |
+| **Software quality and support** · Could the next engineer reproduce a wrong reply? | [English handoff](https://github.com/weizechen020420-sketch/scopebench/blob/main/SUPPORT.md) · [Linux checks](https://github.com/weizechen020420-sketch/scopebench/actions/workflows/review.yml) | Run the four commands in the handoff. Check where the PDF request and the time zone request need different fixes. |
+| **Product data** · Did a new help flow resolve more issues, or did the queue get easier? | [Interactive case mix](https://weizechen020420-sketch.github.io/liftcheck/mix.html) · [SQL](https://github.com/weizechen020420-sketch/liftcheck/blob/main/mix.sql) · [Decision brief](https://github.com/weizechen020420-sketch/liftcheck/blob/main/BRIEF.md) | Compare the observed gain of 88.75 per 1,000 with 94.45 under common weights. Then inspect why the largest apparent lift is on hold. |
+
+**中文导读**　先看 [H23 发票币种](https://weizechen020420-sketch.github.io/scopebench/review.html#H23)，想一想文章为什么不足以回答问题。再打开 [客服实验](https://weizechen020420-sketch.github.io/liftcheck/mix.html)，对照两组用户的人数和咨询类别。最后查看 [英文交接单](https://github.com/weizechen020420-sketch/scopebench/blob/main/SUPPORT.md)，看下一位同事怎样复现问题。
+
+## Further investigations
+
+| Area | Try it | What to check |
+| --- | --- | --- |
+| AI operations | [Routing risk and capacity](https://github.com/weizechen020420-sketch/ai-release-eval#how-many-reviews-will-fit) | Compare 252 policy settings. A threshold that meets the validation budget needs 31 reviews for 30 available slots on the test set. |
+| Product experiments | [Repeated A/B checks](https://weizechen020420-sketch.github.io/liftcheck/peeking.html) | On 20,000 simulated experiments with no true difference, false positives rise from 954 at the planned endpoint to 4,499 with 20 unadjusted looks. Compare with an independent probability calculation. |
+| Bilingual retrieval | [Change one field](https://weizechen020420-sketch.github.io/scopebench/counterfactual.html) | Changing the language turns seven correct answers into six misses and one wrong citation. Of the 180 comparisons, 72 have a defined target. The remaining 108 are observational. |
+| Telemetry and data quality | [Storage telemetry](https://weizechen020420-sketch.github.io/packetledger/grid-report.html) · [Clock drift](https://weizechen020420-sketch.github.io/packetledger/clocks.html) | The edge and cloud each have 20 rows. Only 17 source samples match. Check rows 16, 26 and 40 for a voltage conflict. |
+| Hardware test automation | [WearCheck](https://github.com/weizechen020420-sketch/wearcheck) · [Product acceptance plan](https://github.com/weizechen020420-sketch/wearcheck/blob/main/PRODUCT.md) | Compare a C99 streaming implementation with a Python calculation on 96 groups. Audit six deliberately altered or missing report claims. |
+| Biomedical imaging | [CT reconstruction](https://github.com/weizechen020420-sketch/device-evidence-lab#4-how-many-projections-does-the-reconstruction-need) | Compare two filters at 12, 36 and 108 views. For this synthetic phantom the filter with lower reconstruction error changes at 108 views. |
+
+These experiments use synthetic or authored examples. The telemetry project below also includes a public sensor series. The results describe these inputs only. No private employer logs or patient records are included.
+
+### From device testing to software quality
 
 **Would you release firmware that passes five more devices?** In this paired earbud test, two previously healthy units start failing. [Inspect E14 in the live dashboard](https://weizechen020420-sketch.github.io/wearcheck/) to see the underlying samples, compare the automated report with its evidence and schedule the next hour of bench work.
 
 [![Firmware A passes 11 of 24 pairs. B passes 16, but E14 and E16 go from passing to failing.](paired.svg)](https://weizechen020420-sketch.github.io/wearcheck/)
 
 **中文导读**　先看 [E14 左耳](https://weizechen020420-sketch.github.io/wearcheck/) 的电流与运输模式退出时间。再看「AI 报告核验」里的 E04 右耳，报告错把失败写成通过。切到「复测安排」，锁定新增故障耳，观察 60 分钟内的工单怎样变化。
-
-## Explore the engineering decisions
-
-| Area | Try it | What to check |
-| --- | --- | --- |
-| Hardware test automation | [WearCheck](https://github.com/weizechen020420-sketch/wearcheck) · [Product acceptance plan](https://github.com/weizechen020420-sketch/wearcheck/blob/main/PRODUCT.md) | Compare a C99 streaming implementation with a Python calculation on 96 groups. Audit six deliberately altered or missing report claims. |
-| Telemetry and data quality | [Storage telemetry](https://weizechen020420-sketch.github.io/packetledger/grid-report.html) · [Clock drift](https://weizechen020420-sketch.github.io/packetledger/clocks.html) | The edge and cloud each have 20 rows. Only 17 source samples match. Check rows 16, 26 and 40 for a voltage conflict. |
-| Bilingual retrieval | [Change one field](https://weizechen020420-sketch.github.io/scopebench/counterfactual.html) | Changing the language turns seven correct answers into six misses and one wrong citation. Of the 180 comparisons, 72 have a defined target. The remaining 108 are observational. |
-| AI operations | [Routing risk and capacity](https://github.com/weizechen020420-sketch/ai-release-eval#how-many-reviews-will-fit) | Compare 252 policy settings. A threshold that meets the validation budget needs 31 reviews for 30 available slots on the test set. |
-| Product experiments | [Repeated A/B checks](https://weizechen020420-sketch.github.io/liftcheck/peeking.html) | On 20,000 simulated experiments with no true difference, false positives rise from 954 at the planned endpoint to 4,499 with 20 unadjusted looks. Compare with an independent probability calculation. |
-| Biomedical imaging | [CT reconstruction](https://github.com/weizechen020420-sketch/device-evidence-lab#4-how-many-projections-does-the-reconstruction-need) | Compare two filters at 12, 36 and 108 views. For this synthetic phantom the filter with lower reconstruction error changes at 108 views. |
-
-These experiments use synthetic or authored examples. The telemetry project below also includes a public sensor series. The results describe these inputs only. No private employer logs or patient records are included.
 
 ## Reproduce the results
 
@@ -27,24 +43,25 @@ Download trusted source trees as siblings in one directory. The [offline verifie
 | --- | ---: | ---: |
 | [WearCheck](https://github.com/weizechen020420-sketch/wearcheck) | 61 | 4 |
 | [PacketLedger](https://github.com/weizechen020420-sketch/packetledger) | 58 | 6 |
-| [ScopeBench](https://github.com/weizechen020420-sketch/scopebench) | 51 | 3 |
+| [ScopeBench](https://github.com/weizechen020420-sketch/scopebench) | 87 | 7 |
 | [AI Release Eval](https://github.com/weizechen020420-sketch/ai-release-eval) | 68 | 3 |
-| [LiftCheck](https://github.com/weizechen020420-sketch/liftcheck) | 62 | 11 |
+| [LiftCheck](https://github.com/weizechen020420-sketch/liftcheck) | 75 | 13 |
 | [Device Evidence Lab](https://github.com/weizechen020420-sketch/device-evidence-lab) | 90 | 4 |
 | [Engineering Portfolio](#projects-in-this-repository) | 134 | 14 |
 | [Tooltrace](https://github.com/weizechen020420-sketch/tooltrace) · existing dependency for the joint release example | 48 | 3 |
-| **Full suite** | **572** | **48** |
+| **Full suite** | **621** | **54** |
 
-From this repository, run the first command for the full suite. The second separately verifies the chart above against the exported device pairs. Adjust the report path for an extracted ZIP folder.
+From this repository, run the first command for the full suite. The other commands separately verify the two charts against the exported cases and device pairs. Adjust the report paths for extracted ZIP folders.
 
 ```sh
 python3 -B verify_suite.py --wearcheck
+python3 -B release_chart.py ../scopebench/review.json --check
 python3 -B paired_chart.py ../wearcheck/report.json --check
 ```
 
-The [eight-repository result](extended-results.json) includes **572 tests and 48 matched files**. The default `python3 -B verify_suite.py` keeps the [seven-repository check](suite-results.json) available without WearCheck, with 511 tests and 44 matched files. The separate joint release example deliberately reports **BLOCK** with six reasons. The checks assert that these problems remain detectable.
+The [eight-repository result](extended-results.json) includes **621 tests and 54 matched files**. The default `python3 -B verify_suite.py` keeps the [seven-repository check](suite-results.json) available without WearCheck, with 560 tests and 50 matched files. The separate joint release example deliberately reports **BLOCK** with six reasons. The checks assert that these problems remain detectable.
 
-On the reference macOS run, 43 files matched byte for byte. Five LiftCheck files differed only in interval endpoints, within an absolute tolerance of `1e-14`. The script lists the exceptions under `numeric_matches`. Use `--strict-bytes` to reject those differences. These counts refer to automated tests, some of which share inputs or logic.
+On the reference macOS run, 49 files matched byte for byte. Five LiftCheck files differed only in interval endpoints, within an absolute tolerance of `1e-14`. The script lists the exceptions under `numeric_matches`. Use `--strict-bytes` to reject those differences. These counts refer to automated tests, some of which share inputs or logic.
 
 ## Projects in this repository
 

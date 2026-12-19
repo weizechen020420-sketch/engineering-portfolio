@@ -21,8 +21,8 @@
       "numeric_matches": []
     },
     "scopebench": {
-      "tests": 51,
-      "matched_files": 3,
+      "tests": 87,
+      "matched_files": 7,
       "numeric_matches": []
     },
     "tooltrace": {
@@ -31,8 +31,8 @@
       "numeric_matches": []
     },
     "liftcheck": {
-      "tests": 62,
-      "matched_files": 11,
+      "tests": 75,
+      "matched_files": 13,
       "numeric_matches": [
         "metrics.csv",
         "report.json",
@@ -47,8 +47,8 @@
       "numeric_matches": []
     }
   },
-  "tests": 572,
-  "matched_files": 48,
+  "tests": 621,
+  "matched_files": 54,
   "release_example": {
     "decision": "BLOCK",
     "reasons": 6
