@@ -6,23 +6,23 @@
       "numeric_matches": []
     },
     "device-evidence-lab": {
-      "tests": 75,
-      "matched_files": 1,
+      "tests": 90,
+      "matched_files": 4,
       "numeric_matches": []
     },
     "ai-release-eval": {
-      "tests": 56,
-      "matched_files": 1,
-      "numeric_matches": []
-    },
-    "packetledger": {
-      "tests": 30,
+      "tests": 68,
       "matched_files": 3,
       "numeric_matches": []
     },
+    "packetledger": {
+      "tests": 58,
+      "matched_files": 6,
+      "numeric_matches": []
+    },
     "scopebench": {
-      "tests": 36,
-      "matched_files": 2,
+      "tests": 51,
+      "matched_files": 3,
       "numeric_matches": []
     },
     "tooltrace": {
@@ -31,8 +31,8 @@
       "numeric_matches": []
     },
     "liftcheck": {
-      "tests": 50,
-      "matched_files": 9,
+      "tests": 62,
+      "matched_files": 11,
       "numeric_matches": [
         "metrics.csv",
         "report.json",
@@ -42,8 +42,8 @@
       ]
     }
   },
-  "tests": 429,
-  "matched_files": 33,
+  "tests": 511,
+  "matched_files": 44,
   "release_example": {
     "decision": "BLOCK",
     "reasons": 6

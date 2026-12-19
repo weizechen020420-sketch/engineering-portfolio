@@ -1,0 +1,56 @@
+{
+  "repositories": {
+    "engineering-portfolio": {
+      "tests": 134,
+      "matched_files": 14,
+      "numeric_matches": []
+    },
+    "device-evidence-lab": {
+      "tests": 90,
+      "matched_files": 4,
+      "numeric_matches": []
+    },
+    "ai-release-eval": {
+      "tests": 68,
+      "matched_files": 3,
+      "numeric_matches": []
+    },
+    "packetledger": {
+      "tests": 58,
+      "matched_files": 6,
+      "numeric_matches": []
+    },
+    "scopebench": {
+      "tests": 51,
+      "matched_files": 3,
+      "numeric_matches": []
+    },
+    "tooltrace": {
+      "tests": 48,
+      "matched_files": 3,
+      "numeric_matches": []
+    },
+    "liftcheck": {
+      "tests": 62,
+      "matched_files": 11,
+      "numeric_matches": [
+        "metrics.csv",
+        "report.json",
+        "index.html",
+        "review.json",
+        "release.html"
+      ]
+    },
+    "wearcheck": {
+      "tests": 61,
+      "matched_files": 4,
+      "numeric_matches": []
+    }
+  },
+  "tests": 572,
+  "matched_files": 48,
+  "release_example": {
+    "decision": "BLOCK",
+    "reasons": 6
+  }
+}
