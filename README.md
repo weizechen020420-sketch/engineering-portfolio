@@ -27,7 +27,7 @@ Read down the middle column for the main sequence. The projects on the right tes
 
 [![Prioritizing reviews adds 36 on-time requests but loses 11 timely correct labels in this simulation.](motion.svg)](https://weizechen020420-sketch.github.io/motion-relay/#delivery)
 
-The classification study uses public wrist recordings. Timing and failure scenarios are simulated. These AI-assisted projects describe engineering experiments, with no clinical or production deployment claims.
+The classification study uses public wrist recordings. Timing and failure scenarios are simulated. These projects describe engineering experiments, with no clinical or production deployment claims.
 
 ## Run the portfolio
 
