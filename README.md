@@ -1,39 +1,36 @@
 # Engineering portfolio
 
-**How does a sensor reading become a decision someone can trust?**
+My main project is [Motion Relay](https://github.com/weizechen020420-sketch/motion-relay#readme). It started with wrist activity recognition. The part I find most useful to test is what the application sees when delivery goes wrong.
 
-My work starts with electronic measurement and biomedical signals. I follow the same problem through inference on a device, delivery over an unreliable link, service monitoring and evaluation of the final answer.
-
-[**Try Motion Relay**](https://weizechen020420-sketch.github.io/motion-relay/tour.html) · [Engineering notes](PATH.md) · [中文路线](PATH.md#中文导读) · [Run the tests](#run-the-portfolio)
-
-## Five stages, twelve projects
-
-Read down the middle column for the main sequence. The projects on the right test related problems in different settings. Each repository runs independently.
-
-| Stage | Main investigation | Related experiments |
-| :--- | :--- | :--- |
-| **01 · Measurement** | [Device Evidence Lab](https://github.com/weizechen020420-sketch/device-evidence-lab#readme) uses frozen signals and synthetic CT scans to investigate what a sensor can resolve. | [WearCheck](https://github.com/weizechen020420-sketch/wearcheck#readme) traces a firmware regression to individual earbud readings. |
-| **02 · Edge AI** | [Motion Relay](https://github.com/weizechen020420-sketch/motion-relay#readme) compares classifiers on unseen wearers and checks that Python, C99 and JavaScript agree. | [GapBench](https://github.com/weizechen020420-sketch/gapbench#readme) tests forecasting when recent sensor readings disappear. |
-| **03 · Delivery** | [PacketLedger](https://github.com/weizechen020420-sketch/packetledger#readme) reconciles edge and server records across clock drift, retries and restarts. | [SyncClinic](https://github.com/weizechen020420-sketch/syncclinic#readme) resumes an interrupted API import without overwriting newer records. |
-| **04 · Service reliability** | [Service Atlas](https://github.com/weizechen020420-sketch/service-atlas#readme) separates a regional incident from the global average and compares fallback policies. | [LocaleProof](https://github.com/weizechen020420-sketch/localeproof#readme) checks whether translated interfaces preserve variables and fit on screen. |
-| **05 · AI evaluation** | [ScopeBench](https://github.com/weizechen020420-sketch/scopebench#readme) checks whether each answer cites a relevant source in English and Chinese. | [AI Release Eval](https://github.com/weizechen020420-sketch/ai-release-eval#readme) tests routing risk. [ToolTrace](https://github.com/weizechen020420-sketch/tooltrace#readme) audits agent actions. [LiftCheck](https://github.com/weizechen020420-sketch/liftcheck#readme) checks whether product changes actually helped. |
-
-## Follow one wrist movement
-
-1. [Inspect the input](https://weizechen020420-sketch.github.io/motion-relay/#signal). Compare a normal swing with a clipped recording.
-2. [Change the classifier](https://weizechen020420-sketch.github.io/motion-relay/regression.html). Find an activity that gets worse when overall accuracy improves.
-3. [Interrupt the connection](https://weizechen020420-sketch.github.io/motion-relay/wire.html). Find the message saved before its reply disappeared.
-4. [Change the queue policy](https://weizechen020420-sketch.github.io/motion-relay/#delivery). Decide which type of late decision costs more.
+In the [outage replay](https://weizechen020420-sketch.github.io/motion-relay/#delivery), both queues eventually deliver every message. Counting only successful deliveries would hide the difference below.
 
 [![Prioritizing reviews adds 36 on-time requests but loses 11 timely correct labels in this simulation.](motion.svg)](https://weizechen020420-sketch.github.io/motion-relay/#delivery)
 
-The classification study uses public wrist recordings. Timing and failure scenarios are simulated. These projects describe engineering experiments, with no clinical or production deployment claims.
+[Reproduce the figure](PATH.md#an-asynchronous-decision-note) · [Browse by role](PATH.md#pick-an-engineering-track) · [中文导读](PATH.md#中文导读)
+
+## Device software and data integrity
+
+- [Motion Relay](https://github.com/weizechen020420-sketch/motion-relay#readme) compares classifiers on unseen wearers and tests delivery deadlines with simulated outages.
+- [Device Evidence Lab](https://github.com/weizechen020420-sketch/device-evidence-lab#readme) distinguishes a frozen signal from a pause in motion. [WearCheck](https://github.com/weizechen020420-sketch/wearcheck#readme) traces two firmware regressions to the underlying earbud measurements.
+- [GapBench](https://github.com/weizechen020420-sketch/gapbench#readme) evaluates forecasts during gaps in a public CO₂ series. It excludes future readings from real-time estimates.
+
+## Backend reliability
+
+- [PacketLedger](https://github.com/weizechen020420-sketch/packetledger#readme) matches samples to receipts across retries and clock drift.
+- [SyncClinic](https://github.com/weizechen020420-sketch/syncclinic#readme) restarts a paginated import from the last committed SQLite checkpoint.
+- [Service Atlas](https://github.com/weizechen020420-sketch/service-atlas#readme) breaks down an apparent global success into regional failures and compares fallback routes.
+
+## Search, automation and product testing
+
+- [ScopeBench](https://github.com/weizechen020420-sketch/scopebench#readme) tests citations and abstentions across English and Chinese. [LocaleProof](https://github.com/weizechen020420-sketch/localeproof#readme) checks formatting tokens and translated layouts.
+- [AI Release Eval](https://github.com/weizechen020420-sketch/ai-release-eval#readme) measures the cost of routing mistakes and manual review. [ToolTrace](https://github.com/weizechen020420-sketch/tooltrace#readme) pinpoints the first incorrect action in a conversation.
+- [LiftCheck](https://github.com/weizechen020420-sketch/liftcheck#readme) uses SQL to compare support outcomes after adjusting for the mix of requests.
+
+The repositories run separately. Device Evidence Lab and AI Release Eval share earbud cases and validation code with earlier exercises here. Their results overlap.
 
 ## Run the portfolio
 
-Run `python3 verify.py` from this directory. Use Python 3.9 or later with SQLite 3.33 or later. The runner executes **134 tests** across seven projects and compares **14 regenerated files** byte for byte with the saved reports, decisions and review page. Run from the source tree. The archived V2 ZIP predates the two extensions below. Each project README also has commands for a single run.
-
-The [release workflow](.github/workflows/verify.yml) runs this check on Python 3.9 and 3.13 when dispatched. `verify.py` also runs directly without GitHub.
+For the seven exercises stored in this repository, run `python3 verify.py` with Python 3.9+ and SQLite 3.33+. It runs 134 tests and checks 14 regenerated files against the saved results. The [workflow](.github/workflows/verify.yml) covers Python 3.9 and 3.13. The linked projects above have their own test commands.
 
 ## Experiment notes
 

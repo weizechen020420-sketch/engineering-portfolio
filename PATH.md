@@ -1,18 +1,14 @@
-# From electronic signals to reliable AI products
+# Motion Relay engineering notes
 
 [Open the motion lab](https://weizechen020420-sketch.github.io/motion-relay/) · [Run the code](https://github.com/weizechen020420-sketch/motion-relay) · [Portfolio](README.md) · [中文导读](#中文导读)
 
-My undergraduate background in electronic information engineering led me to ask what an instrument can measure. Graduate study in biomedical engineering adds a second question. How much of an apparent improvement holds up on another person? Connected devices add a third. Will the answer still be useful when a network link fails?
+Every message in the reference outage simulation reaches the receiver eventually. The difference between the two queue policies only shows up when the receiver has a deadline.
 
 [![A simulated interruption shifts timely reviews from 189 to 225 and timely correct labels from 182 to 171.](motion.svg)](https://weizechen020420-sketch.github.io/motion-relay/#delivery)
 
-## Five questions across the portfolio
+## Experiments and their limits
 
-[Check the instrument](https://github.com/weizechen020420-sketch/device-evidence-lab#readme) before [testing a classifier on new wearers](https://github.com/weizechen020420-sketch/motion-relay#readme). Even a correct prediction can arrive twice or miss a deadline. [Reconcile the receipts](https://github.com/weizechen020420-sketch/packetledger#readme), then [compare regions](https://github.com/weizechen020420-sketch/service-atlas#readme) to see who waited. When an AI assistant explains the result, [check its claims against the cited evidence](https://github.com/weizechen020420-sketch/scopebench#readme).
-
-These are independent experiments. The worked example below follows a single prediction inside Motion Relay.
-
-## Follow one decision through the system
+The queue simulation uses predictions from the wrist study. The HTTP receiver uses its own synthetic events. The two tests measure different failure modes.
 
 | Stage | Design decision | Failure to inspect |
 | --- | --- | --- |
@@ -25,12 +21,6 @@ These are independent experiments. The worked example below follows a single pre
 | Reliability and product | Track timely correct decisions, incorrect decisions, review requests, late arrivals and losses together. | [Limited storage](https://weizechen020420-sketch.github.io/motion-relay/#delivery) makes a policy look faster while more messages disappear. |
 
 The signal examples and clock are synthetic. The model study uses [public wrist recordings](https://doi.org/10.24432/C5PC99). The HTTP receiver is a local integration test. These personal projects do not represent work for a device maker, a hospital or a cloud provider.
-
-## Three release questions
-
-- **Should a smaller model ship?** [Check the neural network](https://weizechen020420-sketch.github.io/motion-relay/review.html#neural). The static arrays fit a 2 KiB budget only after compressing weights. A host experiment cannot establish a real board's peak memory or battery life.
-- **Would the same policy win if traffic changed?** [Choose a review value](https://weizechen020420-sketch.github.io/motion-relay/review.html#orders). The simulator calculates both scores across every order. A review request may take further human effort after it arrives.
-- **What can an assistant safely quote?** [Challenge the report](https://weizechen020420-sketch.github.io/motion-relay/review.html#claims). The [structured tool](https://github.com/weizechen020420-sketch/motion-relay/blob/main/CLAIMS.md) binds each allowed claim to a source, scope and denominator before returning bilingual text. The test inputs are authored.
 
 ## An asynchronous decision note
 
@@ -77,7 +67,7 @@ These public engineering references motivate the experiments. The project runs i
 
 ## 中文导读
 
-**手环显示你在走路。凭什么相信这条记录？** 可以从这一个问题出发，顺着下面五步读。每一步都会留下一个问题，交给下一步解决。
+下面按测量、分类、传输和应用列出各自的实验。手腕动作识别使用公开记录，断网时间和发送顺序来自模拟。服务器重试另用一组测试消息，可以单独运行。
 
 | 阶段 | 要弄清什么 | 看哪个实验 |
 | :--- | :--- | :--- |
@@ -89,8 +79,6 @@ These public engineering references motivate the experiments. The project runs i
 
 **动手试一次**　打开 [Motion Relay 演示](https://weizechen020420-sketch.github.io/motion-relay/tour.html)，从[原始信号](https://weizechen020420-sketch.github.io/motion-relay/#signal)看到[模型错分表](https://weizechen020420-sketch.github.io/motion-relay/#model)，在[断网记录](https://weizechen020420-sketch.github.io/motion-relay/#network)中对比第 31 条和第 42 条，再到[送达结果](https://weizechen020420-sketch.github.io/motion-relay/#delivery)切换发送顺序。
 
-在这次模拟中，优先发送待复核的记录，让 **36 条额外的复核请求**按时送达，同时让按时送达的正确自动分类**少了 11 条**。如果复核人员只能处理少量请求，你会先发哪一类？
+在这次模拟中，优先发送待复核的记录，让 **36 条额外的复核请求**按时送达，同时让按时送达的正确自动分类**少了 11 条**。这里统计的是请求到达时间，人工复核耗时还没有测量。
 
 [查看全部 12 个项目及分支实验](README.md) · [按岗位选读](#pick-an-engineering-track) · [查看实验取舍记录](#an-asynchronous-decision-note)
-
-这五步是阅读顺序，各项目独立运行。实验使用公开数据和模拟场景。真实设备、临床表现和线上服务需要另行验证。
