@@ -1,12 +1,69 @@
-# Connected devices, applied AI and software reliability
+# Engineering portfolio
 
-[**Engineering path**](PATH.md) · [**Motion lab**](https://weizechen020420-sketch.github.io/motion-relay/) · [**Neural model and release review**](https://weizechen020420-sketch.github.io/motion-relay/review.html) · [**Source and tests**](https://github.com/weizechen020420-sketch/motion-relay) · [**中文导读**](PATH.md#中文导读)
+**How does a sensor reading become a decision someone can trust?**
+
+My work starts with electronic measurement and biomedical signals. I follow the same problem through inference on a device, delivery over an unreliable link, service monitoring and evaluation of the final answer.
+
+[**Try Motion Relay**](https://weizechen020420-sketch.github.io/motion-relay/tour.html) · [Engineering notes](PATH.md) · [中文路线](PATH.md#中文导读) · [Run the tests](#run-the-portfolio)
+
+## Five stages, twelve projects
+
+Read down the middle column for the main sequence. The projects on the right test related problems in different settings. Each repository runs independently.
+
+| Stage | Main investigation | Related experiments |
+| :--- | :--- | :--- |
+| **01 · Measurement** | [Device Evidence Lab](https://github.com/weizechen020420-sketch/device-evidence-lab#readme) uses frozen signals and synthetic CT scans to investigate what a sensor can resolve. | [WearCheck](https://github.com/weizechen020420-sketch/wearcheck#readme) traces a firmware regression to individual earbud readings. |
+| **02 · Edge AI** | [Motion Relay](https://github.com/weizechen020420-sketch/motion-relay#readme) compares classifiers on unseen wearers and checks that Python, C99 and JavaScript agree. | [GapBench](https://github.com/weizechen020420-sketch/gapbench#readme) tests forecasting when recent sensor readings disappear. |
+| **03 · Delivery** | [PacketLedger](https://github.com/weizechen020420-sketch/packetledger#readme) reconciles edge and server records across clock drift, retries and restarts. | [SyncClinic](https://github.com/weizechen020420-sketch/syncclinic#readme) resumes an interrupted API import without overwriting newer records. |
+| **04 · Service reliability** | [Service Atlas](https://github.com/weizechen020420-sketch/service-atlas#readme) separates a regional incident from the global average and compares fallback policies. | [LocaleProof](https://github.com/weizechen020420-sketch/localeproof#readme) checks whether translated interfaces preserve variables and fit on screen. |
+| **05 · AI evaluation** | [ScopeBench](https://github.com/weizechen020420-sketch/scopebench#readme) checks whether each answer cites a relevant source in English and Chinese. | [AI Release Eval](https://github.com/weizechen020420-sketch/ai-release-eval#readme) tests routing risk. [ToolTrace](https://github.com/weizechen020420-sketch/tooltrace#readme) audits agent actions. [LiftCheck](https://github.com/weizechen020420-sketch/liftcheck#readme) checks whether product changes actually helped. |
+
+## Follow one wrist movement
+
+1. [Inspect the input](https://weizechen020420-sketch.github.io/motion-relay/#signal). Compare a normal swing with a clipped recording.
+2. [Change the classifier](https://weizechen020420-sketch.github.io/motion-relay/regression.html). Find an activity that gets worse when overall accuracy improves.
+3. [Interrupt the connection](https://weizechen020420-sketch.github.io/motion-relay/wire.html). Find the message saved before its reply disappeared.
+4. [Change the queue policy](https://weizechen020420-sketch.github.io/motion-relay/#delivery). Decide which type of late decision costs more.
+
+[![Prioritizing reviews adds 36 on-time requests but loses 11 timely correct labels in this simulation.](motion.svg)](https://weizechen020420-sketch.github.io/motion-relay/#delivery)
+
+The classification study uses public wrist recordings. Timing and failure scenarios are simulated. These AI-assisted projects describe engineering experiments, with no clinical or production deployment claims.
+
+## Run the portfolio
+
+Run `python3 verify.py` from this directory. Use Python 3.9 or later with SQLite 3.33 or later. The runner executes **134 tests** across seven projects and compares **14 regenerated files** byte for byte with the saved reports, decisions and review page. Run from the source tree. The archived V2 ZIP predates the two extensions below. Each project README also has commands for a single run.
+
+The [release workflow](.github/workflows/verify.yml) runs this check on Python 3.9 and 3.13 when dispatched. `verify.py` also runs directly without GitHub.
+
+## Experiment notes
+
+<details>
+<summary><strong>Seven smaller exercises in this repository</strong></summary>
+
+## Projects in this repository
+
+The seven modules below cover offline evaluation, release review and operational recovery. They use authored cases, synthetic data and a [public sensor series](projects/telemetry-quality/).
+
+**Start here** · [Run this repository](#run-the-portfolio) · [Compare ledger snapshots](#which-orders-cleared-after-midnight) · [Batch bilingual queries](#can-batching-keep-the-same-citations)
+
+| Project | Evidence to open first |
+| --- | --- |
+| [Selective support routing](projects/support-routing-eval/) | [Held-out results](projects/support-routing-eval/benchmark-results.json). Compare two ways of sending uncertain tickets to manual review and read the individual errors. |
+| [Bilingual procedure retrieval](projects/document-retrieval-eval/) | [Citation results](projects/document-retrieval-eval/results.json). Retrieve the effective procedure in English or Chinese and inspect where higher recall trades off against unsupported citations. |
+| [Routing release review](projects/release-review/) | [Review page](projects/release-review/example.html) and a local web app with SQLite review history. The gate holds a candidate with fewer total errors because two new errors land in one slice. |
+| [Shipment event reconciliation](projects/event-reconciliation/) | [Concurrent replay](projects/event-reconciliation/fixtures/concurrent-replay-result.json). Rebuild 200 shipment states after duplicates, late events, and worker failures. |
+| [Order ledger audit](projects/order-ledger-audit/) | [Cutoff benchmark](projects/order-ledger-audit/fixtures/benchmark-result.json). Drill down from a mismatch to source rows and replay the same month-end snapshot. |
+| [Product funnel by market](projects/product-funnel-analysis/) | [Two event cutoffs](projects/product-funnel-analysis/fixtures/mix-shift-result.json). Trace first exposures and late conversions, then see the variant ranking reverse after weighting both arms to the same market mix. |
+| [Sensor recording quality](projects/telemetry-quality/) | [Stress comparison](projects/telemetry-quality/continuity-result.json). Inspect faults that disappear when each time window is checked in isolation. |
+
+</details>
+
+<details>
+<summary><strong>Device signals, model results and delivery policy</strong></summary>
 
 ## From wrist signal to delivered decision
 
 What happens if an activity classifier is right and its message arrives too late? [Motion Relay](https://github.com/weizechen020420-sketch/motion-relay) connects electronic measurement, biomedical signal analysis, machine learning and network reliability in one reproducible case study.
-
-[![705 held-out decisions meet a simulated outage. Review priority sends 36 more requests on time but costs 11 timely correct labels.](motion.svg)](https://weizechen020420-sketch.github.io/motion-relay/#delivery)
 
 | Investigation | Evidence |
 | --- | --- |
@@ -16,6 +73,11 @@ What happens if an activity classifier is right and its message arrives too late
 | [System outcome](https://weizechen020420-sketch.github.io/motion-relay/#delivery) | Read a [decision note for the next shift](PATH.md#an-asynchronous-decision-note) and reproduce the figure. |
 
 The studies below explore related failures in international products, cloud services and data systems. The projects use AI assistance, cited public datasets and authored examples.
+
+</details>
+
+<details>
+<summary><strong>Regional reliability, API recovery and localization</strong></summary>
 
 ## A regional service incident
 
@@ -43,6 +105,11 @@ python3 -B verify_labs.py
 The [saved run](lab-results.json) contains 36 SyncClinic tests, 16 Service Atlas tests and 22 LocaleProof tests. The verifier also checks the recovery snapshot, twelve ordered query results, 120 dashboard states and the regional service chart. These extra checks are separate from the **74 tests**. Actual text clipping varies by browser and font. Use the live layout review for that measurement.
 
 **中文导读**　先选 [接口故障](https://weizechen020420-sketch.github.io/syncclinic/#restart-3)，观察接口成功时为什么只有三条记录入库。再看 [亚太故障](https://weizechen020420-sketch.github.io/service-atlas/) 的全球和分区差异。最后把 [模拟订阅界面](https://weizechen020420-sketch.github.io/localeproof/preview.html) 切到不同语言，比较改版前后的文字截断情况。
+
+</details>
+
+<details>
+<summary><strong>Bilingual retrieval, AI evaluation and product experiments</strong></summary>
 
 ## Bilingual search and product analytics
 
@@ -81,6 +148,11 @@ These experiments use synthetic or authored examples. The telemetry project belo
 
 **中文导读**　先看 [E14 左耳](https://weizechen020420-sketch.github.io/wearcheck/) 的电流与运输模式退出时间。再看「AI 报告核验」里的 E04 右耳，报告错把失败写成通过。切到「复测安排」，锁定新增故障耳，观察 60 分钟内的工单怎样变化。
 
+</details>
+
+<details>
+<summary><strong>Reproduce the original cross-repository benchmarks</strong></summary>
+
 ## Reproduce the original eight-project suite
 
 Download trusted source trees as siblings in one directory. The [offline verifier](verify_suite.py) accepts clone names or GitHub ZIP folders ending in `-main`. Use Python 3.10+ with SQLite 3.33+.
@@ -109,27 +181,10 @@ The [eight-repository result](extended-results.json) includes **621 tests and 54
 
 On the reference macOS run, 49 files matched byte for byte. Five LiftCheck files differed only in interval endpoints, within an absolute tolerance of `1e-14`. The script lists the exceptions under `numeric_matches`. Use `--strict-bytes` to reject those differences. These counts refer to automated tests, some of which share inputs or logic.
 
-## Projects in this repository
+</details>
 
-The seven modules below cover offline evaluation, release review and operational recovery. They use authored cases, synthetic data and a [public sensor series](projects/telemetry-quality/).
-
-**Start here** · [Run this repository](#run-the-portfolio) · [Compare ledger snapshots](#which-orders-cleared-after-midnight) · [Batch bilingual queries](#can-batching-keep-the-same-citations)
-
-| Project | Evidence to open first |
-| --- | --- |
-| [Selective support routing](projects/support-routing-eval/) | [Held-out results](projects/support-routing-eval/benchmark-results.json). Compare two ways of sending uncertain tickets to manual review and read the individual errors. |
-| [Bilingual procedure retrieval](projects/document-retrieval-eval/) | [Citation results](projects/document-retrieval-eval/results.json). Retrieve the effective procedure in English or Chinese and inspect where higher recall trades off against unsupported citations. |
-| [Routing release review](projects/release-review/) | [Review page](projects/release-review/example.html) and a local web app with SQLite review history. The gate holds a candidate with fewer total errors because two new errors land in one slice. |
-| [Shipment event reconciliation](projects/event-reconciliation/) | [Concurrent replay](projects/event-reconciliation/fixtures/concurrent-replay-result.json). Rebuild 200 shipment states after duplicates, late events, and worker failures. |
-| [Order ledger audit](projects/order-ledger-audit/) | [Cutoff benchmark](projects/order-ledger-audit/fixtures/benchmark-result.json). Drill down from a mismatch to source rows and replay the same month-end snapshot. |
-| [Product funnel by market](projects/product-funnel-analysis/) | [Two event cutoffs](projects/product-funnel-analysis/fixtures/mix-shift-result.json). Trace first exposures and late conversions, then see the variant ranking reverse after weighting both arms to the same market mix. |
-| [Sensor recording quality](projects/telemetry-quality/) | [Stress comparison](projects/telemetry-quality/continuity-result.json). Inspect faults that disappear when each time window is checked in isolation. |
-
-## Run the portfolio
-
-Run `python3 verify.py` from this directory. Use Python 3.9 or later with SQLite 3.33 or later. The runner executes **134 tests** across seven projects and compares **14 regenerated files** byte for byte with the saved reports, decisions and review page. Run from the source tree. The archived V2 ZIP predates the two extensions below. Each project README also has commands for a single run.
-
-The [release workflow](.github/workflows/verify.yml) runs this check on Python 3.9 and 3.13 when dispatched. `verify.py` also runs directly without GitHub.
+<details>
+<summary><strong>SQL and search walkthroughs</strong></summary>
 
 ## Which orders cleared after midnight?
 
@@ -180,3 +235,5 @@ A manual can explain how to download an invoice without saying whether it proves
 Open the release review and expand the cross-mention slice. Both new errors are variants of one shipping scenario. The model's average cost fell, but the report shows which tickets would go to the wrong team.
 
 Open the shipment replay and follow an event from a failed worker attempt to the dead-letter queue and back. The reconstructed projection agrees with the final projection across all 200 shipments in that run. The cloud handler tests exercise signed intake and item-level retry responses locally.
+
+</details>
