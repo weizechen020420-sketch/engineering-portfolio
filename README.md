@@ -72,7 +72,7 @@ What happens if an activity classifier is right and its message arrives too late
 | [Delivery policy](https://weizechen020420-sketch.github.io/motion-relay/#network) | Follow two messages before and after reprioritization. [Verify retry behavior with SQLite](https://github.com/weizechen020420-sketch/motion-relay/blob/main/RECEIVER.md). |
 | [System outcome](https://weizechen020420-sketch.github.io/motion-relay/#delivery) | Read a [decision note for the next shift](PATH.md#an-asynchronous-decision-note) and reproduce the figure. |
 
-The studies below explore related failures in international products, cloud services and data systems. The projects use AI assistance, cited public datasets and authored examples.
+The studies below explore related failures in international products, cloud services and data systems. The projects use cited public datasets and illustrative examples.
 
 </details>
 

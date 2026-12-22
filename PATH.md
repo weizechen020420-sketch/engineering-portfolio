@@ -24,7 +24,7 @@ These are independent experiments. The worked example below follows a single pre
 | Backend engineering | Commit each unique event once in SQLite. Keep the original arrival time across retries. | [Drop a response after a commit](https://github.com/weizechen020420-sketch/motion-relay/blob/main/RECEIVER.md). A blind retry can otherwise double-count the event. |
 | Reliability and product | Track timely correct decisions, incorrect decisions, review requests, late arrivals and losses together. | [Limited storage](https://weizechen020420-sketch.github.io/motion-relay/#delivery) makes a policy look faster while more messages disappear. |
 
-The signal examples and clock are synthetic. The model study uses [public wrist recordings](https://doi.org/10.24432/C5PC99). The HTTP receiver is a local integration test. These personal projects use AI assistance. They do not represent work for a device maker, a hospital or a cloud provider.
+The signal examples and clock are synthetic. The model study uses [public wrist recordings](https://doi.org/10.24432/C5PC99). The HTTP receiver is a local integration test. These personal projects do not represent work for a device maker, a hospital or a cloud provider.
 
 ## Three release questions
 
@@ -93,4 +93,4 @@ These public engineering references motivate the experiments. The project runs i
 
 [查看全部 12 个项目及分支实验](README.md) · [按岗位选读](#pick-an-engineering-track) · [查看实验取舍记录](#an-asynchronous-decision-note)
 
-这五步是阅读顺序，各项目独立运行。实验由 AI 辅助完成，使用公开数据和模拟场景。真实设备、临床表现和线上服务需要另行验证。
+这五步是阅读顺序，各项目独立运行。实验使用公开数据和模拟场景。真实设备、临床表现和线上服务需要另行验证。
